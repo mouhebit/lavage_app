@@ -1,0 +1,150 @@
+@startuml WashApp_Simple
+top to bottom direction
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+skinparam classFontName Arial
+skinparam classBackgroundColor #FAFAFA
+skinparam classBorderColor #3498DB
+skinparam classHeaderBackgroundColor #3498DB
+skinparam classHeaderFontColor White
+skinparam arrowColor #2C3E50
+skinparam arrowThickness 1.5
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 80
+
+' ========================
+'  CLASSES
+' ========================
+
+class Utilisateur {
+    - id : int
+    - nom : String
+    - email : String
+    - motDePasse : String
+    - role : String
+    + seConnecter()
+    + modifierProfil()
+}
+
+class Client {
+    - pointsFidelite : int
+    + creerReservation()
+    + passerCommande()
+}
+
+class AdminLavage {
+    + gererStation()
+    + validerReservation()
+    + consulterFinances()
+}
+
+class SuperAdmin {
+    + gererUtilisateurs()
+    + validerStation()
+    + gererAbonnements()
+}
+
+class Station {
+    - id : int
+    - nom : String
+    - adresse : String
+    - statut : String
+    + getCreneaux()
+}
+
+class ServiceLavage {
+    - nom : String
+    - prix : double
+    - duree : int
+    + estDisponible()
+}
+
+class Vehicule {
+    - immatriculation : String
+    - marque : String
+    - type : String
+}
+
+class Reservation {
+    - id : int
+    - date : DateTime
+    - statut : String
+    + confirmer()
+    + annuler()
+}
+
+class SessionLavage {
+    - heureDebut : DateTime
+    - heureFin : DateTime
+    - coutTotal : double
+    + demarrer()
+    + terminer()
+}
+
+class Commande {
+    - id : int
+    - montant : double
+    - statut : String
+    + passer()
+    + annuler()
+}
+
+class Produit {
+    - nom : String
+    - prix : double
+    - stock : int
+}
+
+class Abonnement {
+    - dateDebut : Date
+    - dateFin : Date
+    - statut : String
+    + renouveler()
+}
+
+class Paiement {
+    - montant : double
+    - date : DateTime
+    - methode : String
+    + effectuer()
+}
+
+class Notification {
+    - message : String
+    - date : DateTime
+    - estLue : boolean
+    + envoyer()
+}
+
+' ========================
+'  HERITAGE
+' ========================
+Utilisateur <|-- Client
+Utilisateur <|-- AdminLavage
+Utilisateur <|-- SuperAdmin
+
+' ========================
+'  RELATIONS
+' ========================
+Client         "1" -- "0..*"  Vehicule      : possède
+Client         "1" -- "0..*"  Reservation   : effectue
+Client         "1" -- "0..*"  Commande      : passe
+Client         "1" -- "0..1"  Abonnement    : souscrit
+
+AdminLavage    "1" -- "1"     Station       : gère
+
+Station        "1" *-- "1..*" ServiceLavage : propose
+Station        "1" *-- "0..*" Produit       : vend
+
+Reservation    "1" -- "1"     ServiceLavage : concerne
+Reservation    "1" -- "1"     Vehicule      : pour
+Reservation    "1" -- "0..1"  SessionLavage : génère
+
+Commande       "1" *-- "1..*" Produit       : contient
+
+Paiement       "1" -- "1"     Reservation   : règle
+Utilisateur    "1" -- "0..*"  Notification  : reçoit
+
+@enduml

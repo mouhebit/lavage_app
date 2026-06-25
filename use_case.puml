@@ -1,0 +1,59 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+skinparam actor {
+    BackgroundColor White
+    BorderColor #2C3E50
+}
+skinparam usecase {
+    BackgroundColor #ECF0F1
+    BorderColor #2980B9
+    ArrowColor #2C3E50
+}
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor #BDC3C7
+}
+
+actor "Client" as c
+actor "Admin Lavage" as a
+actor "Super Admin" as sa
+
+package "Système WashApp" {
+    usecase "S'authentifier" as uc1
+    
+    package "Espace Client" {
+        usecase "Gérer compte & véhicules" as uc2
+        usecase "Gérer ses réservations" as uc3
+        usecase "Gérer commandes & fidélité" as uc4
+    }
+    
+    package "Espace Admin Lavage" {
+        usecase "Gérer station & finances" as uc5
+        usecase "Gérer réservations & sessions" as uc6
+        usecase "Consulter statistiques" as uc7
+    }
+    
+    package "Espace Super Admin" {
+        usecase "Gérer plateforme & KPIs" as uc8
+        usecase "Gérer les stations" as uc9
+        usecase "Gérer utilisateurs & abos" as uc10
+    }
+}
+
+c --> uc1
+c --> uc2
+c --> uc3
+c --> uc4
+
+a --> uc1
+a --> uc5
+a --> uc6
+a --> uc7
+
+sa --> uc1
+sa --> uc8
+sa --> uc9
+sa --> uc10
+@enduml

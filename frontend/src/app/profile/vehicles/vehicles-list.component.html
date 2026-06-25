@@ -1,0 +1,54 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h3 class="text-xl font-bold text-gray-900">Mes Véhicules</h3>
+      <p class="text-gray-500 text-sm">Gérez jusqu'à 5 véhicules pour vos réservations.</p>
+    </div>
+    <button *ngIf="vehicles.length < 5"
+            (click)="onAddVehicle()"
+            class="inline-flex items-center px-4 py-2 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors shadow-sm">
+      <i class="fas fa-plus mr-2"></i>
+      Ajouter
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="flex justify-center py-12">
+    <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
+  </div>
+
+  <div *ngIf="!loading">
+    <div *ngIf="vehicles.length === 0" class="text-center py-16 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200">
+      <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
+        <i class="fas fa-car text-gray-300 text-2xl"></i>
+      </div>
+      <h4 class="text-gray-900 font-bold">Aucun véhicule enregistré</h4>
+      <p class="text-gray-500 text-sm mt-1 mb-6">Ajoutez un véhicule pour simplifier vos réservations.</p>
+      <button (click)="onAddVehicle()" class="text-blue-600 font-bold hover:underline">
+        Ajouter mon premier véhicule
+      </button>
+    </div>
+
+    <div *ngIf="vehicles.length > 0" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <app-vehicle-card *ngFor="let vehicle of vehicles" 
+                         [vehicle]="vehicle"
+                         (edit)="onEditVehicle($event)"
+                         (delete)="onDeleteVehicle($event)"
+                         (setDefault)="onSetDefault($event)">
+      </app-vehicle-card>
+    </div>
+    
+    <div *ngIf="vehicles.length >= 5" class="mt-4 p-4 bg-amber-50 rounded-xl border border-amber-100 flex items-start">
+      <i class="fas fa-info-circle text-amber-500 mt-1 mr-3"></i>
+      <p class="text-xs text-amber-800">
+        Vous avez atteint la limite de 5 véhicules. Pour en ajouter un nouveau, vous devez en supprimer un existant.
+      </p>
+    </div>
+  </div>
+
+  <!-- Vehicle Form Modal -->
+  <app-vehicle-form *ngIf="showForm" 
+                    [vehicle]="editingVehicle"
+                    (close)="onFormClose()"
+                    (submit)="onFormSubmit()">
+  </app-vehicle-form>
+</div>

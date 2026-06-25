@@ -1,0 +1,96 @@
+<div class="min-h-screen bg-slate-950 text-slate-100 font-sans relative overflow-hidden pb-20">
+  
+  <!-- Background Blurs -->
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/2 -right-24 w-80 h-80 bg-violet-600/20 rounded-full blur-[100px]"></div>
+  </div>
+
+  <app-user-navbar></app-user-navbar>
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="mb-10">
+      <h1 class="text-4xl font-black text-white tracking-tight">Mon Profil</h1>
+      <p class="text-slate-400 font-medium mt-2">Gérez vos informations personnelles et vos véhicules.</p>
+    </div>
+
+    <!-- Header Card -->
+    <div class="bg-white/5 backdrop-blur-md rounded-2xl shadow-sm border border-white/10 overflow-hidden mb-8">
+      <div class="bg-gradient-to-r from-blue-600 to-indigo-700 h-32"></div>
+      <div class="px-8 pb-8">
+        <div class="relative flex justify-between items-end -mt-12 mb-6">
+          <div class="relative">
+            <img [src]="user?.avatarUrl || 'https://ui-avatars.com/api/?name=' + user?.fullName + '&background=random&size=128'" 
+                 alt="Profile Avatar"
+                 class="w-32 h-32 rounded-2xl border-4 border-slate-900 shadow-md object-cover bg-slate-800">
+            <div class="absolute -bottom-2 -right-2 bg-green-500 border-4 border-slate-900 w-8 h-8 rounded-full"></div>
+          </div>
+          <div class="pb-2">
+            <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold bg-amber-400/10 text-amber-400">
+              <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+              {{ user?.loyaltyPoints }} Points Fidélité
+            </span>
+          </div>
+        </div>
+        
+        <div class="space-y-1">
+          <h1 class="text-3xl font-black text-white">{{ user?.fullName }}</h1>
+          <p class="text-slate-400 font-medium">{{ user?.username }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="bg-slate-900/50 backdrop-blur-md rounded-[2.5rem] shadow-xl border border-slate-800 overflow-hidden">
+      <!-- Tabs Navigation -->
+      <div class="flex border-b border-slate-800 bg-slate-900/50">
+        <button (click)="setActiveTab('profile')"
+                [class.bg-slate-800]="activeTab === 'profile'"
+                [class.text-indigo-400]="activeTab === 'profile'"
+                [class.border-b-2]="activeTab === 'profile'"
+                [class.border-indigo-500]="activeTab === 'profile'"
+                class="flex-1 py-5 px-6 text-sm font-black flex items-center justify-center transition-all duration-300 uppercase tracking-widest text-slate-500">
+          Mon Profil
+        </button>
+        <button (click)="setActiveTab('vehicles')"
+                [class.bg-slate-800]="activeTab === 'vehicles'"
+                [class.text-indigo-400]="activeTab === 'vehicles'"
+                [class.border-b-2]="activeTab === 'vehicles'"
+                [class.border-indigo-500]="activeTab === 'vehicles'"
+                class="flex-1 py-5 px-6 text-sm font-black flex items-center justify-center transition-all duration-300 uppercase tracking-widest text-slate-500">
+          Mes Véhicules
+        </button>
+        <button (click)="setActiveTab('security')"
+                [class.bg-slate-800]="activeTab === 'security'"
+                [class.text-indigo-400]="activeTab === 'security'"
+                [class.border-b-2]="activeTab === 'security'"
+                [class.border-indigo-500]="activeTab === 'security'"
+                class="flex-1 py-5 px-6 text-sm font-black flex items-center justify-center transition-all duration-300 uppercase tracking-widest text-slate-500">
+          Sécurité
+        </button>
+      </div>
+
+      <!-- Tab Content -->
+      <div class="p-8">
+        <div *ngIf="loading" class="flex flex-col items-center justify-center py-20">
+          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
+          <p class="text-gray-500 font-medium italic">Chargement de votre univers...</p>
+        </div>
+
+        <div *ngIf="!loading">
+          <div *ngIf="activeTab === 'profile'">
+            <app-profile-edit [user]="user" (profileUpdated)="loadProfile()"></app-profile-edit>
+          </div>
+          
+          <div *ngIf="activeTab === 'vehicles'">
+            <app-vehicles-list></app-vehicles-list>
+          </div>
+          
+          <div *ngIf="activeTab === 'security'">
+            <app-password-change></app-password-change>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

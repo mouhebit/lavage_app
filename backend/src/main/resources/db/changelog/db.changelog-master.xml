@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd">
+
+    <include file="db/changelog/changes/001-initial-schema.sql"/>
+    <include file="db/changelog/changes/002-insert-initial-data.sql"/>
+    <include file="db/changelog/changes/003-fix-passwords.sql"/>
+    <include file="db/changelog/changes/004-boutique-fidelite.sql"/>
+    <include file="db/changelog/changes/005-advance-loyalty-shop.sql"/>
+    <include file="db/changelog/changes/006-admin-erp.sql"/>
+    <include file="db/changelog/changes/007-maps-tracking.sql"/>
+    <include file="db/changelog/changes/008-add-user-details.sql"/>
+    <include file="db/changelog/changes/009-add-vehicle-and-avatar.sql"/>
+    <include file="db/changelog/changes/010-car-wash-onboarding.sql"/>
+    <include file="db/changelog/changes/011-fix-address-relationship.sql"/>
+    <include file="db/changelog/changes/012-add-user-and-booking-to-sessions.sql"/>
+
+</databaseChangeLog>

@@ -1,0 +1,139 @@
+<div class="relative min-h-screen bg-slate-950 overflow-hidden font-sans text-slate-100 selection:bg-indigo-500 selection:text-white">
+  
+  <!-- Glowing Background Accents -->
+  <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-indigo-500/10 blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-purple-500/10 blur-[130px] pointer-events-none"></div>
+  <div class="absolute top-[40%] right-[20%] w-[400px] h-[400px] rounded-full bg-indigo-600/5 blur-[100px] pointer-events-none"></div>
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 w-full border-b border-slate-900 bg-slate-950/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Logo Icon -->
+        <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/20">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6 text-white">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">WashApp</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-6">
+        <a routerLink="/partenaires" class="text-sm font-medium text-slate-400 hover:text-white transition duration-200">Collaborateurs / Stations</a>
+        <a routerLink="/login" class="text-sm font-medium text-slate-400 hover:text-white transition duration-200">Se connecter</a>
+        <a routerLink="/register" class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition duration-200 shadow-md shadow-indigo-600/10">Créer un compte</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative max-w-7xl mx-auto px-6 pt-20 pb-16 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/5 text-xs text-indigo-400 font-medium mb-8 animate-fade-in">
+      <span class="flex h-2 w-2 rounded-full bg-indigo-400 animate-ping"></span>
+      Simplifiez l'entretien de votre véhicule en Tunisie
+    </div>
+
+    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8">
+      Réservez votre lavage auto<br/>
+      <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-indigo-500 bg-clip-text text-transparent">en quelques secondes</span>
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-lg text-slate-400 mb-10 leading-relaxed">
+      Trouvez une station de lavage partenaire près de chez vous, réservez instantanément votre créneau idéal, suivez l'avancement en temps réel et profitez de notre programme de fidélité.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+      <a routerLink="/login" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-2xl transition duration-200 shadow-lg shadow-indigo-600/25">
+        Réserver un lavage
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5 ml-2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+      <a href="#features" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-300 hover:text-white bg-slate-900/60 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl transition duration-200 backdrop-blur-sm">
+        Comment ça marche ?
+      </a>
+    </div>
+
+    <!-- Stat Counters -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+      <div *ngFor="let counter of counters" class="group relative p-6 rounded-2xl border border-slate-900 bg-slate-900/40 backdrop-blur-sm hover:border-indigo-500/20 hover:bg-slate-900/60 transition-all duration-300">
+        <div class="absolute inset-0 rounded-2xl bg-indigo-500/0 group-hover:bg-indigo-500/2 blur-lg transition duration-300"></div>
+        <div class="relative">
+          <div class="text-3xl md:text-4xl font-extrabold text-white mb-2 tracking-tight group-hover:text-indigo-400 transition duration-300">
+            {{ counter.value }}
+          </div>
+          <div class="text-sm font-semibold text-slate-300 mb-1">
+            {{ counter.label }}
+          </div>
+          <div class="text-xs text-slate-500">
+            {{ counter.description }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="max-w-7xl mx-auto px-6 py-24 border-t border-slate-900">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">L'expérience de lavage simplifiée</h2>
+      <p class="text-slate-400 max-w-xl mx-auto text-base">Découvrez les outils à votre disposition pour prendre soin de votre véhicule au quotidien.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div *ngFor="let item of featuresClient" class="group p-6 rounded-2xl border border-slate-900 bg-slate-900/30 hover:border-teal-500/20 transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-teal-500/10 text-teal-400 group-hover:bg-teal-500 group-hover:text-white transition duration-300">
+            <svg *ngIf="item.icon === 'map'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.446l6.002-3.466a2.25 2.25 0 001.122-1.95V4.075a2.25 2.25 0 00-3.372-1.948L12 5.625l-5.253-3.03A2.25 2.25 0 003.375 4.075v12.75a2.25 2.25 0 001.122 1.95L12 21.75l3.503-2.022z" /></svg>
+            <svg *ngIf="item.icon === 'calendar'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
+            <svg *ngIf="item.icon === 'gift'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.25v8.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5v-8.25M12 4.875A2.625 2.625 0 109.375 7.5H12m0-2.625V7.5m0-2.625A2.625 2.625 0 1114.625 7.5H12m0 0v11.25m-8.25-6h16.5" /></svg>
+            <svg *ngIf="item.icon === 'clock'" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          </div>
+          <span *ngIf="item.badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-500/20 text-teal-300 uppercase tracking-widest">{{ item.badge }}</span>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">{{ item.title }}</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">{{ item.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="max-w-5xl mx-auto px-6 py-16 mb-24">
+    <div class="relative rounded-3xl border border-indigo-500/25 bg-gradient-to-br from-indigo-950/40 via-purple-950/20 to-slate-950 p-10 md:p-16 text-center overflow-hidden">
+      <!-- Glow -->
+      <div class="absolute inset-0 bg-indigo-500/5 blur-xl pointer-events-none"></div>
+      
+      <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 relative">
+        Prêt à prendre soin de votre voiture ?
+      </h2>
+      <p class="text-slate-300 max-w-xl mx-auto mb-10 text-base md:text-lg relative">
+        Rejoignez notre communauté en Tunisie et profitez d'une expérience de réservation moderne, rapide et gratifiante.
+      </p>
+      
+      <div class="relative flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a routerLink="/register" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-2xl transition duration-200 shadow-lg shadow-indigo-600/25">
+          Créer un compte client
+        </a>
+        <a routerLink="/login" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-2xl transition duration-200">
+          Se connecter
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-900 bg-slate-950 py-12">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold">W</div>
+        <span class="text-lg font-bold text-white tracking-tight">WashApp</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a routerLink="/partenaires" class="text-xs text-slate-500 hover:text-slate-300 transition">Espace Professionnel</a>
+        <span class="text-slate-800 text-xs">|</span>
+        <p class="text-xs text-slate-500">&copy; 2026 WashApp. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+</div>

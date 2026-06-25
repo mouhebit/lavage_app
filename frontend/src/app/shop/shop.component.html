@@ -1,0 +1,73 @@
+<div class="min-h-screen bg-slate-950 text-slate-100 font-sans relative overflow-hidden">
+  
+  <!-- Background Blurs -->
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/2 -right-24 w-80 h-80 bg-violet-600/20 rounded-full blur-[100px]"></div>
+  </div>
+
+  <app-user-navbar></app-user-navbar>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
+    <!-- Header Boutique -->
+    <div class="mb-12">
+      <h1 class="text-4xl font-black text-white tracking-tight mb-2">Boutique WashApp</h1>
+      <p class="text-lg text-slate-400 font-medium">Accessoires & Produits d'entretien haut de gamme pour votre véhicule.</p>
+    </div>
+
+    <!-- Filtres -->
+    <div class="flex justify-center space-x-4 mb-10">
+      <button (click)="filter('all')" class="px-5 py-2 rounded-full text-sm font-medium bg-slate-900 text-white shadow-md hover:bg-slate-800 transition">Tous</button>
+      <button (click)="filter('entretien')" class="px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition shadow-sm">Entretien</button>
+      <button (click)="filter('accessoire')" class="px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900 transition shadow-sm">Accessoires</button>
+    </div>
+
+    <!-- Loader -->
+    <div *ngIf="loading" class="flex justify-center items-center py-20">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+    </div>
+
+    <!-- Grille de Produits -->
+    <div *ngIf="!loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      
+      <!-- Carte Produit -->
+      <div *ngFor="let product of filteredProducts" 
+           class="bg-slate-900/50 backdrop-blur-md rounded-[2.5rem] p-6 border border-slate-800 hover:border-indigo-500/50 transition-all duration-300 group flex flex-col shadow-xl">
+        
+        <!-- Image placeholder stylisée -->
+        <div class="relative w-full h-56 rounded-2xl bg-slate-800 flex items-center justify-center mb-6 overflow-hidden">
+          <img *ngIf="product.imageUrl" [src]="product.imageUrl" [alt]="product.name" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+          <div class="absolute inset-0 bg-slate-900 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+          <svg *ngIf="!product.imageUrl" class="w-16 h-16 text-indigo-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          
+          <span *ngIf="product.stockQuantity === 0" class="absolute top-3 right-3 bg-red-500/90 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">Épuisé</span>
+          <span *ngIf="product.stockQuantity > 0 && product.stockQuantity <= 10" class="absolute top-3 right-3 bg-orange-500/90 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-lg">Stock Limité</span>
+        </div>
+
+        <!-- Infos -->
+        <h3 class="text-xl font-black text-white mb-2">{{ product.name }}</h3>
+        <p class="text-slate-400 font-medium text-sm mb-6 flex-grow">{{ product.description }}</p>
+        
+        <!-- Prix & Bouton -->
+        <div class="flex items-center justify-between mt-auto pt-6 border-t border-slate-800">
+          <div class="flex flex-col">
+            <span class="text-2xl font-black text-white">{{ product.price }} <span class="text-sm font-bold text-slate-500">TND</span></span>
+            <span class="text-xs font-bold text-slate-500 mt-1">Stock: {{ product.stockQuantity }}</span>
+          </div>
+          
+          <button (click)="addToCart(product)" 
+                  [disabled]="product.stockQuantity === 0"
+                  class="flex items-center justify-center w-12 h-12 rounded-2xl border-2 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2"
+                  [ngClass]="{'border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-500 hover:border-indigo-500 hover:scale-110 shadow-lg shadow-indigo-900/40 focus:ring-indigo-500': product.stockQuantity > 0, 'border-slate-800 bg-slate-900 text-slate-600 cursor-not-allowed': product.stockQuantity === 0}">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <app-cart-sidebar></app-cart-sidebar>
+</div>

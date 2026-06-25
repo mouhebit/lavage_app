@@ -1,0 +1,98 @@
+<div class="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8 font-sans">
+  <div class="max-w-4xl mx-auto">
+    
+    <div class="mb-10 text-center">
+      <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Historique de vos achats</h1>
+      <p class="text-slate-500 mt-2">Suivez et gérez l'ensemble de vos commandes en boutique.</p>
+    </div>
+
+    <!-- Spinner -->
+    <div *ngIf="loading" class="flex justify-center items-center py-20">
+      <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && orders.length === 0" class="text-center py-16 bg-white rounded-3xl shadow-sm border border-slate-100">
+      <div class="mx-auto w-24 h-24 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+        <svg class="w-12 h-12 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+      </div>
+      <h3 class="text-xl font-bold text-slate-900">Aucune commande</h3>
+      <p class="text-slate-500 mt-1">Vous n'avez pas encore effectué d'achat sur la boutique locale.</p>
+    </div>
+
+    <!-- List -->
+    <div *ngIf="!loading && orders.length > 0" class="space-y-6">
+      
+      <div *ngFor="let order of orders" class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition">
+        
+        <!-- En-tête de commande (Cliquable pour Accordeon) -->
+        <div (click)="toggleAccordion(order.id)" class="p-6 cursor-pointer flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white hover:bg-slate-50 transition">
+          <div class="flex items-center gap-4">
+            <div class="p-3 rounded-xl" [ngClass]="{'bg-orange-50 text-orange-600': order.status === 'PENDING', 'bg-blue-50 text-blue-600': order.status === 'CONFIRMED', 'bg-emerald-50 text-emerald-600': order.status === 'DELIVERED', 'bg-red-50 text-red-600': order.status === 'CANCELLED'}">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path *ngIf="order.status === 'PENDING'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                <path *ngIf="order.status === 'CONFIRMED' || order.status === 'DELIVERED'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                <path *ngIf="order.status === 'CANCELLED'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">Commande #{{ order.id }}</h3>
+              <p class="text-sm text-slate-500">{{ order.createdAt | date:'dd MMM yyyy à HH:mm' }}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-6 w-full sm:w-auto justify-between sm:justify-end">
+            <div class="text-left sm:text-right">
+              <p class="font-black text-lg text-slate-900">{{ order.totalAmount }} TND</p>
+              <div class="text-xs font-bold px-2 py-1 rounded inline-block mt-1"
+                   [ngClass]="{'bg-orange-100 text-orange-700': order.status === 'PENDING', 'bg-blue-100 text-blue-700': order.status === 'CONFIRMED', 'bg-emerald-100 text-emerald-800': order.status === 'DELIVERED', 'bg-red-100 text-red-700': order.status === 'CANCELLED'}">
+                {{ order.status }}
+              </div>
+            </div>
+            
+            <button *ngIf="order.status === 'PENDING' || order.status === 'CONFIRMED'" 
+                    (click)="cancelOrder(order.id, $event)"
+                    class="hidden sm:inline-flex px-4 py-2 border border-red-200 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50 hover:border-red-300 transition">
+              Annuler
+            </button>
+            <svg class="w-5 h-5 text-slate-400 transform transition-transform" [ngClass]="{'rotate-180': expandedOrderId === order.id}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
+        </div>
+
+        <!-- Détails Accordeon -->
+        <div *ngIf="expandedOrderId === order.id" class="px-6 pb-6 bg-slate-50 border-t border-slate-100 animate-fade-in-down">
+          
+          <div class="py-4 flex items-center justify-between border-b border-white">
+            <h4 class="text-sm font-bold tracking-wider text-slate-500 uppercase">Détail des articles</h4>
+            <span class="text-xs font-semibold px-2 py-1 bg-white border border-slate-200 rounded text-slate-600">
+              Livraison : {{ order.deliveryMethod === 'PICKUP' ? 'En caisse' : 'Dans le véhicule' }}
+            </span>
+          </div>
+          
+          <ul class="space-y-4 py-4">
+            <li *ngFor="let line of order.orderLines" class="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-indigo-50 rounded-lg flex flex-shrink-0 items-center justify-center text-indigo-400">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                </div>
+                <div>
+                  <h4 class="font-bold text-slate-900 text-sm">{{ line.product.name }}</h4>
+                  <p class="text-xs text-slate-500">Qte: {{ line.quantity }} x {{ line.product.price }} TND</p>
+                </div>
+              </div>
+              <span class="font-bold text-slate-900">{{ line.product.price * line.quantity }} TND</span>
+            </li>
+          </ul>
+
+          <button *ngIf="order.status === 'PENDING' || order.status === 'CONFIRMED'" 
+                  (click)="cancelOrder(order.id, $event)"
+                  class="w-full sm:hidden mt-4 px-4 py-3 bg-red-50 text-red-600 rounded-lg text-sm font-bold text-center border border-red-100">
+            Annuler la commande
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

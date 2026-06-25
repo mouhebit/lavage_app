@@ -1,0 +1,378 @@
+@startuml WashApp_ClassDiagram
+skinparam classAttributeIconSize 0
+skinparam classFontSize 13
+skinparam packageFontSize 14
+
+skinparam class {
+    BackgroundColor #ECF0F1
+    BorderColor #2980B9
+    ArrowColor #2C3E50
+    HeaderBackgroundColor #2980B9
+    HeaderFontColor White
+}
+
+' =====================
+'  PACKAGE: UTILISATEURS
+' =====================
+package "Utilisateurs" #E8F4FD {
+
+    abstract class Utilisateur {
+        - id : int
+        - nom : String
+        - prenom : String
+        - email : String
+        - motDePasse : String
+        - telephone : String
+        - dateInscription : Date
+        - statut : StatutCompte
+        + seConnecter() : boolean
+        + seDeconnecter() : void
+        + modifierProfil() : void
+        + reinitialiserMotDePasse() : void
+    }
+
+    class Client {
+        - pointsFidelite : int
+        + consulterReservations() : List
+        + creerReservation() : Reservation
+        + consulterCommandes() : List
+        + creerCommande() : Commande
+    }
+
+    class AdminLavage {
+        - stationGeree : Station
+        + configurerStation() : void
+        + gererReservations() : void
+        + gererSessions() : void
+        + consulterStatistiques() : Rapport
+        + gererFinances() : void
+    }
+
+    class SuperAdmin {
+        + gererUtilisateurs() : void
+        + validerStation() : void
+        + gererAbonnements() : void
+        + consulterKPIsGlobaux() : Rapport
+        + voirLogsActivite() : List
+    }
+
+    Utilisateur <|-- Client
+    Utilisateur <|-- AdminLavage
+    Utilisateur <|-- SuperAdmin
+}
+
+' =====================
+'  PACKAGE: VEHICULES
+' =====================
+package "Véhicules" #FEF9E7 {
+
+    class Vehicule {
+        - id : int
+        - immatriculation : String
+        - marque : String
+        - modele : String
+        - typeVehicule : TypeVehicule
+        - couleur : String
+        + getDetails() : String
+    }
+
+    enum TypeVehicule {
+        CITADINE
+        BERLINE
+        SUV
+        UTILITAIRE
+        MOTO
+    }
+
+    Vehicule --> TypeVehicule
+}
+
+' =====================
+'  PACKAGE: STATIONS
+' =====================
+package "Stations de Lavage" #FDF2E9 {
+
+    class Station {
+        - id : int
+        - nom : String
+        - adresse : String
+        - telephone : String
+        - latitude : double
+        - longitude : double
+        - statut : StatutStation
+        - capaciteMax : int
+        + getCreneauxDisponibles() : List
+        + calculerDistance() : double
+    }
+
+    class ServiceLavage {
+        - id : int
+        - nom : String
+        - description : String
+        - prix : double
+        - dureeEstimee : int
+        - typeVehiculeCompatible : TypeVehicule
+        + estDisponible() : boolean
+    }
+
+    class Produit {
+        - id : int
+        - nom : String
+        - prixUnitaire : double
+        - stock : int
+        + estEnStock() : boolean
+    }
+
+    class Creneau {
+        - id : int
+        - heureDebut : DateTime
+        - heureFin : DateTime
+        - estDisponible : boolean
+    }
+
+    enum StatutStation {
+        EN_ATTENTE
+        ACTIVE
+        SUSPENDUE
+        FERMEE
+    }
+
+    Station --> StatutStation
+    Station "1" *-- "1..*" ServiceLavage : propose
+    Station "1" *-- "0..*" Produit : vend
+    Station "1" *-- "1..*" Creneau : possède
+}
+
+' =====================
+'  PACKAGE: RESERVATIONS
+' =====================
+package "Réservations & Sessions" #E9F7EF {
+
+    class Reservation {
+        - id : int
+        - dateReservation : DateTime
+        - statut : StatutReservation
+        - noteClient : int
+        - commentaire : String
+        + confirmer() : void
+        + annuler() : void
+        + reprogrammer() : void
+    }
+
+    class SessionLavage {
+        - id : int
+        - heureDebut : DateTime
+        - heureFin : DateTime
+        - estAnonyme : boolean
+        - coutTotal : double
+        - statut : StatutSession
+        + demarrer() : void
+        + terminer() : void
+    }
+
+    enum StatutReservation {
+        EN_ATTENTE
+        CONFIRMEE
+        EN_COURS
+        TERMINEE
+        ANNULEE
+    }
+
+    enum StatutSession {
+        EN_ATTENTE
+        EN_COURS
+        TERMINEE
+        ANNULEE
+    }
+
+    Reservation --> StatutReservation
+    SessionLavage --> StatutSession
+    Reservation "1" -- "1" SessionLavage : génère
+}
+
+' =====================
+'  PACKAGE: COMMANDES & FIDELITE
+' =====================
+package "Commandes & Fidélité" #F5EEF8 {
+
+    class Commande {
+        - id : int
+        - dateCommande : DateTime
+        - montantTotal : double
+        - statut : StatutCommande
+        + passer() : void
+        + suivre() : String
+        + annuler() : void
+    }
+
+    class LigneCommande {
+        - quantite : int
+        - prixUnitaire : double
+        + calculerSousTotal() : double
+    }
+
+    class ProgrammeFidelite {
+        - id : int
+        - nom : String
+        - pointsParEuro : double
+        - seuilRecompense : int
+    }
+
+    class Badge {
+        - id : int
+        - nom : String
+        - description : String
+        - iconUrl : String
+        - conditionObtention : String
+    }
+
+    enum StatutCommande {
+        EN_ATTENTE
+        CONFIRMEE
+        EN_LIVRAISON
+        LIVREE
+        ANNULEE
+    }
+
+    Commande --> StatutCommande
+    Commande "1" *-- "1..*" LigneCommande : contient
+    LigneCommande --> Produit
+}
+
+' =====================
+'  PACKAGE: FINANCES
+' =====================
+package "Finances" #FDEDEC {
+
+    class Transaction {
+        - id : int
+        - date : DateTime
+        - montant : double
+        - typeTransaction : TypeTransaction
+        - description : String
+    }
+
+    class Depense {
+        - id : int
+        - date : Date
+        - montant : double
+        - categorie : String
+        - description : String
+    }
+
+    class RapportFinancier {
+        - periode : String
+        - totalRevenus : double
+        - totalDepenses : double
+        - beneficeNet : double
+        + generer() : void
+        + exporter() : File
+    }
+
+    enum TypeTransaction {
+        PAIEMENT
+        REMBOURSEMENT
+        BONUS_FIDELITE
+    }
+
+    Transaction --> TypeTransaction
+    RapportFinancier "1" o-- "0..*" Transaction
+    RapportFinancier "1" o-- "0..*" Depense
+}
+
+' =====================
+'  PACKAGE: ABONNEMENTS
+' =====================
+package "Abonnements" #EBF5FB {
+
+    class PlanAbonnement {
+        - id : int
+        - nom : String
+        - prix : double
+        - dureeJours : int
+        - nbLavagesInclus : int
+        - description : String
+        + estActif() : boolean
+    }
+
+    class Abonnement {
+        - id : int
+        - dateDebut : Date
+        - dateFin : Date
+        - statut : StatutAbonnement
+        - lavagesRestants : int
+        + renouveler() : void
+        + suspendre() : void
+    }
+
+    enum StatutAbonnement {
+        ACTIF
+        SUSPENDU
+        EXPIRE
+    }
+
+    Abonnement --> StatutAbonnement
+    Abonnement --> PlanAbonnement : souscrit à
+}
+
+' =====================
+'  PACKAGE: NOTIFICATIONS
+' =====================
+package "Notifications & Logs" #F9F9F9 {
+
+    class Notification {
+        - id : int
+        - titre : String
+        - message : String
+        - dateEnvoi : DateTime
+        - estLue : boolean
+        + envoyer() : void
+        + marquerLue() : void
+    }
+
+    class LogActivite {
+        - id : int
+        - date : DateTime
+        - action : String
+        - ipAdresse : String
+        - details : String
+    }
+
+    enum StatutCompte {
+        ACTIF
+        INACTIF
+        SUSPENDU
+        BANNI
+    }
+}
+
+' =====================
+'  RELATIONS GLOBALES
+' =====================
+
+Client "1" o-- "0..*" Vehicule : possède
+Client "1" o-- "0..*" Reservation : effectue
+Client "1" o-- "0..*" Commande : passe
+Client "1" -- "0..1" Abonnement : souscrit
+Client "0..*" -- "0..*" Badge : obtient
+Client "1" -- "0..1" ProgrammeFidelite : participe à
+
+AdminLavage "1" -- "1" Station : gère
+AdminLavage "1" o-- "0..*" Depense : saisit
+
+Reservation "0..*" --> Creneau : occupe
+Reservation "0..*" --> ServiceLavage : pour
+Reservation --> Vehicule : concerne
+
+SessionLavage "0..*" --> Station : se déroule dans
+SessionLavage "0..*" --> ServiceLavage : utilise
+
+Commande "0..*" --> Station : vers
+
+SuperAdmin "1" o-- "0..*" LogActivite : génère
+Utilisateur "1" o-- "0..*" Notification : reçoit
+Utilisateur "1" o-- "0..*" LogActivite : trace
+
+Transaction --> Reservation : relative à
+
+@enduml

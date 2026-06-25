@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagramme de Cas d'Utilisation — WashApp</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+  }
+  h1 {
+    color: #fff;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(100,180,255,0.4);
+  }
+  .subtitle {
+    color: #a0b4d0;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: linear-gradient(135deg, #4f8ef7, #235de6); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79,142,247,0.5); }
+  .btn-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.18); }
+  .diagram-wrapper {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    padding: 10px;
+    overflow: auto;
+    max-width: 100%;
+  }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<h1>🚗 WashApp — Diagramme de Cas d'Utilisation</h1>
+<p class="subtitle">Vue générale du système · Acteurs · Cas d'utilisation · Relations</p>
+<div class="toolbar">
+  <button class="btn btn-primary" onclick="downloadSVG()">💾 Télécharger SVG</button>
+  <button class="btn btn-secondary" onclick="downloadPNG()">🖼️ Télécharger PNG</button>
+</div>
+<div class="diagram-wrapper" id="wrapper">
+  <svg id="diagram" xmlns="http://www.w3.org/2000/svg" width="1500" height="2200" viewBox="0 0 1500 2200">
+    <defs>
+      <!-- Gradients for sections -->
+      <linearGradient id="gAuth" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#dbeafe"/>
+        <stop offset="100%" stop-color="#eff6ff"/>
+      </linearGradient>
+      <linearGradient id="gProfile" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#dcfce7"/>
+        <stop offset="100%" stop-color="#f0fdf4"/>
+      </linearGradient>
+      <linearGradient id="gBook" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="100%" stop-color="#fefce8"/>
+      </linearGradient>
+      <linearGradient id="gLoyalty" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fce7f3"/>
+        <stop offset="100%" stop-color="#fdf4ff"/>
+      </linearGradient>
+      <linearGradient id="gAdmin" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ffedd5"/>
+        <stop offset="100%" stop-color="#fff7ed"/>
+      </linearGradient>
+      <linearGradient id="gSuper" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ede9fe"/>
+        <stop offset="100%" stop-color="#f5f3ff"/>
+      </linearGradient>
+      <!-- Arrow markers -->
+      <marker id="arrowInclude" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="none" stroke="#6366f1" stroke-width="1.2"/>
+      </marker>
+      <marker id="arrowExtend" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="none" stroke="#f59e0b" stroke-width="1.2"/>
+      </marker>
+      <marker id="arrowGen" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto">
+        <polygon points="0 0, 12 5, 0 10" fill="white" stroke="#374151" stroke-width="1.5"/>
+      </marker>
+      <marker id="arrowAssoc" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#475569"/>
+      </marker>
+      <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.15)"/>
+      </filter>
+    </defs>
+
+    <!-- ═══════════════════ BACKGROUND ═══════════════════ -->
+    <rect width="1500" height="2200" fill="#f8fafc"/>
+
+    <!-- System boundary -->
+    <rect x="180" y="20" width="1300" height="2160" rx="12" ry="12"
+          fill="white" stroke="#334155" stroke-width="2.5"/>
+    <text x="830" y="52" text-anchor="middle" font-family="Segoe UI" font-size="18"
+          font-weight="700" fill="#1e293b">Système WashApp — Plateforme de Gestion de Lavage Automobile</text>
+
+    <!-- ─────────── SECTION: AUTHENTIFICATION ─────────── -->
+    <rect x="198" y="68" width="1264" height="250" rx="10" fill="url(#gAuth)" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="218" y="92" font-family="Segoe UI" font-size="13" font-weight="700" fill="#1d4ed8">🔐  AUTHENTIFICATION</text>
+
+    <!-- ─────────── SECTION: PROFIL ─────────── -->
+    <rect x="198" y="328" width="1264" height="190" rx="10" fill="url(#gProfile)" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="218" y="350" font-family="Segoe UI" font-size="13" font-weight="700" fill="#15803d">👤  GESTION DU PROFIL</text>
+
+    <!-- ─────────── SECTION: RÉSERVATION ─────────── -->
+    <rect x="198" y="528" width="1264" height="190" rx="10" fill="url(#gBook)" stroke="#fde047" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="218" y="550" font-family="Segoe UI" font-size="13" font-weight="700" fill="#854d0e">📅  RÉSERVATION</text>
+
+    <!-- ─────────── SECTION: FIDÉLITÉ & COMMANDES ─────────── -->
+    <rect x="198" y="728" width="1264" height="290" rx="10" fill="url(#gLoyalty)" stroke="#f0abfc" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="218" y="750" font-family="Segoe UI" font-size="13" font-weight="700" fill="#7e22ce">⭐  FIDÉLITÉ, PARRAINAGE &amp; COMMANDES</text>
+
+    <!-- ─────────── SECTION: ADMIN STATION ─────────── -->
+    <rect x="198" y="1028" width="1264" height="420" rx="10" fill="url(#gAdmin)" stroke="#fdba74" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="218" y="1050" font-family="Segoe UI" font-size="13" font-weight="700" fill="#c2410c">🏪  GESTION DE LA STATION  (Admin Lavage)</text>
+
+    <!-- ─────────── SECTION: SUPER ADMIN ─────────── -->
+    <rect x="198" y="1458" width="1264" height="700" rx="10" fill="url(#gSuper)" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <text x="218" y="1480" font-family="Segoe UI" font-size="13" font-weight="700" fill="#6d28d9">👑  SUPER ADMINISTRATION</text>
+
+    <!-- ════════════════ USE CASE ELLIPSES ════════════════ -->
+    <!-- Helper: ellipse cx cy rx=115 ry=24 -->
+
+    <!-- AUTH -->
+    <g filter="url(#shadow)">
+      <ellipse cx="470" cy="130" rx="115" ry="24" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="470" y="134" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#1e3a8a">S'inscrire</text>
+
+      <ellipse cx="470" cy="195" rx="115" ry="24" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="470" y="199" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#1e3a8a">Mot de passe oublié</text>
+
+      <ellipse cx="470" cy="260" rx="115" ry="24" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <text x="470" y="264" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#1e3a8a">Se déconnecter</text>
+
+      <ellipse cx="830" cy="148" rx="130" ry="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="145" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#1e40af">Réinitialiser</text>
+      <text x="830" y="158" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#1e40af">mot de passe</text>
+
+      <ellipse cx="1200" cy="190" rx="130" ry="28" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="1200" y="194" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="700" fill="white">Se connecter</text>
+    </g>
+
+    <!-- PROFILE -->
+    <g filter="url(#shadow)">
+      <ellipse cx="470" cy="380" rx="115" ry="24" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="470" y="384" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#14532d">Voir son profil</text>
+
+      <ellipse cx="470" cy="445" rx="115" ry="24" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="470" y="449" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#14532d">Modifier son profil</text>
+
+      <ellipse cx="830" cy="380" rx="130" ry="24" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="384" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#14532d">Changer mot de passe</text>
+
+      <ellipse cx="830" cy="445" rx="130" ry="24" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="449" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#14532d">Gérer ses véhicules</text>
+    </g>
+
+    <!-- RÉSERVATION -->
+    <g filter="url(#shadow)">
+      <ellipse cx="470" cy="578" rx="115" ry="24" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+      <text x="470" y="582" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#713f12">Consulter les stations</text>
+
+      <ellipse cx="470" cy="645" rx="115" ry="24" fill="#fef9c3" stroke="#eab308" stroke-width="1.5"/>
+      <text x="470" y="649" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#713f12">Créer une réservation</text>
+
+      <ellipse cx="830" cy="578" rx="130" ry="24" fill="#fefce8" stroke="#eab308" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="582" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#713f12">Voir créneaux disponibles</text>
+
+      <ellipse cx="830" cy="645" rx="130" ry="24" fill="#fefce8" stroke="#eab308" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="649" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#713f12">Voir mes réservations</text>
+    </g>
+
+    <!-- FIDÉLITÉ & COMMANDES -->
+    <g filter="url(#shadow)">
+      <ellipse cx="470" cy="785" rx="115" ry="24" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+      <text x="470" y="789" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#831843">Consulter mes points</text>
+
+      <ellipse cx="470" cy="850" rx="115" ry="24" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+      <text x="470" y="847" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#831843">Obtenir des badges</text>
+      <text x="470" y="858" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#831843">/ récompenses</text>
+
+      <ellipse cx="470" cy="925" rx="115" ry="24" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+      <text x="470" y="929" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#831843">Créer une commande</text>
+
+      <ellipse cx="470" cy="990" rx="115" ry="24" fill="#fce7f3" stroke="#ec4899" stroke-width="1.5"/>
+      <text x="470" y="994" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#831843">Voir mes commandes</text>
+
+      <ellipse cx="830" cy="785" rx="130" ry="24" fill="#fdf4ff" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="789" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#831843">Voir historique fidélité</text>
+
+      <ellipse cx="830" cy="850" rx="130" ry="24" fill="#fdf4ff" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="847" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#831843">Générer / Appliquer</text>
+      <text x="830" y="858" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#831843">code de parrainage</text>
+
+      <ellipse cx="830" cy="925" rx="130" ry="24" fill="#fdf4ff" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="929" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#831843">Suivre une commande</text>
+
+      <ellipse cx="830" cy="990" rx="130" ry="24" fill="#fdf4ff" stroke="#ec4899" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="994" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#831843">Annuler une commande</text>
+    </g>
+
+    <!-- ADMIN STATION -->
+    <g filter="url(#shadow)">
+      <ellipse cx="470" cy="1090" rx="115" ry="24" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
+      <text x="470" y="1094" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#7c2d12">Configurer sa station</text>
+
+      <ellipse cx="470" cy="1158" rx="115" ry="24" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
+      <text x="470" y="1162" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#7c2d12">Voir tableau de bord</text>
+
+      <ellipse cx="470" cy="1226" rx="115" ry="24" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
+      <text x="470" y="1230" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#7c2d12">Gérer les réservations</text>
+
+      <ellipse cx="470" cy="1294" rx="115" ry="24" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
+      <text x="470" y="1291" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">Gérer sessions</text>
+      <text x="470" y="1302" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">de lavage</text>
+
+      <ellipse cx="470" cy="1395" rx="115" ry="24" fill="#ffedd5" stroke="#f97316" stroke-width="1.5"/>
+      <text x="470" y="1399" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#7c2d12">Gérer les finances</text>
+
+      <ellipse cx="830" cy="1090" rx="130" ry="24" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="1087" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">Gérer types de lavage</text>
+      <text x="830" y="1098" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">et produits</text>
+
+      <ellipse cx="830" cy="1158" rx="130" ry="24" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="1162" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#7c2d12">KPIs &amp; statistiques</text>
+
+      <ellipse cx="830" cy="1226" rx="130" ry="24" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="1223" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">Valider / Rejeter</text>
+      <text x="830" y="1234" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">réservation</text>
+
+      <ellipse cx="830" cy="1294" rx="130" ry="24" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="1291" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">Créer session</text>
+      <text x="830" y="1302" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">anonyme (walk-in)</text>
+
+      <ellipse cx="1100" cy="1294" rx="130" ry="24" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="1100" y="1291" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">Gérer file d'attente</text>
+      <text x="1100" y="1302" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#7c2d12">(Queue)</text>
+
+      <ellipse cx="830" cy="1395" rx="130" ry="24" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="1399" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#7c2d12">Ajouter une dépense</text>
+
+      <ellipse cx="1100" cy="1395" rx="130" ry="24" fill="#fff7ed" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="1100" y="1399" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#7c2d12">Voir rapport financier</text>
+    </g>
+
+    <!-- SUPER ADMIN -->
+    <g filter="url(#shadow)">
+      <ellipse cx="470" cy="1540" rx="115" ry="24" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text x="470" y="1537" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Voir KPIs globaux</text>
+      <text x="470" y="1548" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">de la plateforme</text>
+
+      <ellipse cx="470" cy="1615" rx="115" ry="24" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text x="470" y="1612" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Gérer toutes</text>
+      <text x="470" y="1623" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">les stations</text>
+
+      <ellipse cx="470" cy="1700" rx="115" ry="24" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text x="470" y="1704" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#4c1d95">Gérer les utilisateurs</text>
+
+      <ellipse cx="470" cy="1775" rx="115" ry="24" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text x="470" y="1779" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#4c1d95">Gérer les abonnements</text>
+
+      <ellipse cx="470" cy="1855" rx="115" ry="24" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text x="470" y="1859" text-anchor="middle" font-family="Segoe UI" font-size="12" fill="#4c1d95">Voir logs d'activité</text>
+
+      <ellipse cx="470" cy="1935" rx="115" ry="24" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+      <text x="470" y="1932" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Configurer</text>
+      <text x="470" y="1943" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">la plateforme</text>
+
+      <ellipse cx="830" cy="1540" rx="130" ry="24" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="1537" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Tableau de bord</text>
+      <text x="830" y="1548" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">analytique global</text>
+
+      <ellipse cx="830" cy="1615" rx="130" ry="24" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="1612" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Créer station</text>
+      <text x="830" y="1623" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">+ compte Admin</text>
+
+      <ellipse cx="1100" cy="1615" rx="130" ry="24" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="1100" y="1612" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Suspendre / Activer</text>
+      <text x="1100" y="1623" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">station</text>
+
+      <ellipse cx="830" cy="1700" rx="130" ry="24" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="1697" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Activer / Désactiver</text>
+      <text x="830" y="1708" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">utilisateur</text>
+
+      <ellipse cx="1100" cy="1700" rx="130" ry="24" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="1100" y="1697" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Assigner rôles</text>
+      <text x="1100" y="1708" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">et permissions</text>
+
+      <ellipse cx="830" cy="1775" rx="130" ry="24" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="830" y="1772" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Créer / Modifier</text>
+      <text x="830" y="1783" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">plan d'abonnement</text>
+
+      <ellipse cx="1100" cy="1855" rx="130" ry="24" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="1100" y="1852" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">Audit trail</text>
+      <text x="1100" y="1863" text-anchor="middle" font-family="Segoe UI" font-size="11" fill="#4c1d95">&amp; sécurité</text>
+    </g>
+
+    <!-- ════════════════ ACTORS ════════════════ -->
+    <!-- CLIENT actor -->
+    <g id="actorClient">
+      <circle cx="80" cy="270" r="18" fill="white" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="80" y1="288" x2="80" y2="330" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="52" y1="308" x2="108" y2="308" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="80" y1="330" x2="58" y2="360" stroke="#2563eb" stroke-width="2.5"/>
+      <line x1="80" y1="330" x2="102" y2="360" stroke="#2563eb" stroke-width="2.5"/>
+      <rect x="30" y="368" width="100" height="28" rx="6" fill="#2563eb"/>
+      <text x="80" y="386" text-anchor="middle" font-family="Segoe UI" font-size="13" font-weight="700" fill="white">Client</text>
+    </g>
+
+    <!-- ADMIN LAVAGE actor -->
+    <g id="actorAdmin">
+      <circle cx="80" cy="1140" r="18" fill="white" stroke="#ea580c" stroke-width="2.5"/>
+      <line x1="80" y1="1158" x2="80" y2="1200" stroke="#ea580c" stroke-width="2.5"/>
+      <line x1="52" y1="1178" x2="108" y2="1178" stroke="#ea580c" stroke-width="2.5"/>
+      <line x1="80" y1="1200" x2="58" y2="1230" stroke="#ea580c" stroke-width="2.5"/>
+      <line x1="80" y1="1200" x2="102" y2="1230" stroke="#ea580c" stroke-width="2.5"/>
+      <rect x="18" y="1238" width="124" height="28" rx="6" fill="#ea580c"/>
+      <text x="80" y="1256" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="white">Admin Lavage</text>
+    </g>
+
+    <!-- SUPER ADMIN actor -->
+    <g id="actorSuperAdmin">
+      <circle cx="80" cy="1700" r="18" fill="white" stroke="#7c3aed" stroke-width="2.5"/>
+      <line x1="80" y1="1718" x2="80" y2="1760" stroke="#7c3aed" stroke-width="2.5"/>
+      <line x1="52" y1="1738" x2="108" y2="1738" stroke="#7c3aed" stroke-width="2.5"/>
+      <line x1="80" y1="1760" x2="58" y2="1790" stroke="#7c3aed" stroke-width="2.5"/>
+      <line x1="80" y1="1760" x2="102" y2="1790" stroke="#7c3aed" stroke-width="2.5"/>
+      <rect x="20" y="1798" width="120" height="28" rx="6" fill="#7c3aed"/>
+      <text x="80" y="1816" text-anchor="middle" font-family="Segoe UI" font-size="12" font-weight="700" fill="white">Super Admin</text>
+    </g>
+
+    <!-- ════════════ GENERALIZATION ARROWS (actors) ════════════ -->
+    <!-- Admin → Client -->
+    <line x1="80" y1="1122" x2="80" y2="397" stroke="#374151" stroke-width="2" marker-end="url(#arrowGen)"/>
+    <!-- SuperAdmin → Admin -->
+    <line x1="80" y1="1682" x2="80" y2="1270" stroke="#374151" stroke-width="2" marker-end="url(#arrowGen)"/>
+
+    <!-- ════════════ ASSOCIATION LINES (actor → UC) ════════════ -->
+    <!-- CLIENT -->
+    <line x1="108" y1="285" x2="355" y2="130" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="295" x2="355" y2="195" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="305" x2="355" y2="260" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="310" x2="355" y2="380" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="315" x2="355" y2="445" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="318" x2="355" y2="578" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="322" x2="355" y2="645" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="325" x2="355" y2="785" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="328" x2="355" y2="850" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="331" x2="355" y2="925" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="334" x2="355" y2="990" stroke="#2563eb" stroke-width="1.3" opacity="0.7"/>
+
+    <!-- ADMIN LAVAGE -->
+    <line x1="108" y1="1152" x2="355" y2="1090" stroke="#ea580c" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="1158" x2="355" y2="1158" stroke="#ea580c" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="1165" x2="355" y2="1226" stroke="#ea580c" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="1172" x2="355" y2="1294" stroke="#ea580c" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="1178" x2="355" y2="1395" stroke="#ea580c" stroke-width="1.3" opacity="0.7"/>
+    <!-- Admin also connects to Se connecter -->
+    <line x1="108" y1="1145" x2="1070" y2="190" stroke="#ea580c" stroke-width="1" opacity="0.4" stroke-dasharray="4,4"/>
+
+    <!-- SUPER ADMIN -->
+    <line x1="108" y1="1712" x2="355" y2="1540" stroke="#7c3aed" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="1718" x2="355" y2="1615" stroke="#7c3aed" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="1724" x2="355" y2="1700" stroke="#7c3aed" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="1730" x2="355" y2="1775" stroke="#7c3aed" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="1736" x2="355" y2="1855" stroke="#7c3aed" stroke-width="1.3" opacity="0.7"/>
+    <line x1="108" y1="1742" x2="355" y2="1935" stroke="#7c3aed" stroke-width="1.3" opacity="0.7"/>
+    <!-- SuperAdmin also connects to Se connecter -->
+    <line x1="108" y1="1700" x2="1070" y2="190" stroke="#7c3aed" stroke-width="1" opacity="0.3" stroke-dasharray="4,4"/>
+
+    <!-- ════════════ INCLUDE / EXTEND RELATIONS ════════════ -->
+    <!-- AUTH -->
+    <line x1="585" y1="195" x2="700" y2="148" stroke="#6366f1" stroke-width="1.3" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="630" y="162" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+
+    <line x1="585" y1="130" x2="1070" y2="185" stroke="#6366f1" stroke-width="1.3" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="820" y="148" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+
+    <!-- PROFILE includes Se connecter -->
+    <line x1="585" y1="380" x2="1070" y2="192" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)" opacity="0.7"/>
+    <line x1="585" y1="445" x2="830" y2="445" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)" opacity="0.7"/>
+    <text x="707" y="440" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="585" y1="380" x2="700" y2="380" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)" opacity="0.7"/>
+    <text x="640" y="374" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+
+    <!-- RÉSERVATION -->
+    <line x1="585" y1="645" x2="700" y2="645" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="639" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="585" y1="578" x2="700" y2="578" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="572" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+
+    <!-- FIDÉLITÉ -->
+    <line x1="585" y1="785" x2="700" y2="785" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="779" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="585" y1="850" x2="700" y2="850" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="844" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="585" y1="990" x2="700" y2="990" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowExtend)"/>
+    <text x="640" y="984" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#f59e0b">«extend»</text>
+    <line x1="585" y1="925" x2="700" y2="925" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="919" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+
+    <!-- ADMIN includes -->
+    <line x1="585" y1="1090" x2="700" y2="1090" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="1084" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="585" y1="1158" x2="700" y2="1158" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="1152" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="585" y1="1226" x2="700" y2="1226" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="1220" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="585" y1="1294" x2="700" y2="1294" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="1288" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="960" y1="1294" x2="970" y2="1294" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <line x1="585" y1="1395" x2="700" y2="1395" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="1389" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="960" y1="1395" x2="970" y2="1395" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+
+    <!-- SUPER ADMIN includes -->
+    <line x1="585" y1="1540" x2="700" y2="1540" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="1534" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="585" y1="1615" x2="700" y2="1615" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="1609" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="960" y1="1615" x2="970" y2="1615" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <line x1="585" y1="1700" x2="700" y2="1700" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="1694" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="960" y1="1700" x2="970" y2="1700" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <line x1="585" y1="1775" x2="700" y2="1775" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="640" y="1769" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+    <line x1="585" y1="1855" x2="970" y2="1855" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="7,4" marker-end="url(#arrowInclude)"/>
+    <text x="750" y="1849" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#6366f1">«include»</text>
+
+    <!-- ════════════ LEGEND ════════════ -->
+    <rect x="200" y="2090" width="1270" height="90" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="220" y="2110" font-family="Segoe UI" font-size="12" font-weight="700" fill="#374151">Légende :</text>
+
+    <!-- Association -->
+    <line x1="300" y1="2122" x2="360" y2="2122" stroke="#475569" stroke-width="1.8"/>
+    <text x="368" y="2126" font-family="Segoe UI" font-size="11" fill="#374151">Association acteur → cas d'utilisation</text>
+
+    <!-- Include -->
+    <line x1="300" y1="2148" x2="360" y2="2148" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="7,4"/>
+    <polygon points="360,2144 370,2148 360,2152" fill="none" stroke="#6366f1" stroke-width="1.2"/>
+    <text x="378" y="2152" font-family="Segoe UI" font-size="11" fill="#374151">«include» (relation d'inclusion obligatoire)</text>
+
+    <!-- Extend -->
+    <line x1="680" y1="2148" x2="740" y2="2148" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="7,4"/>
+    <polygon points="740,2144 750,2148 740,2152" fill="none" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="758" y="2152" font-family="Segoe UI" font-size="11" fill="#374151">«extend» (relation d'extension conditionnelle)</text>
+
+    <!-- Generalization -->
+    <line x1="300" y1="2170" x2="355" y2="2170" stroke="#374151" stroke-width="1.8"/>
+    <polygon points="355,2165 368,2170 355,2175" fill="white" stroke="#374151" stroke-width="1.5"/>
+    <text x="376" y="2174" font-family="Segoe UI" font-size="11" fill="#374151">Généralisation / Héritage d'acteur</text>
+
+    <!-- Ellipse style samples -->
+    <ellipse cx="720" cy="2122" rx="45" ry="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="720" y="2126" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#1e3a8a">Cas principal</text>
+
+    <ellipse cx="850" cy="2122" rx="45" ry="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <text x="850" y="2126" text-anchor="middle" font-family="Segoe UI" font-size="10" fill="#1e40af">Cas inclus</text>
+
+    <!-- Actors legend -->
+    <circle cx="1020" cy="2118" r="8" fill="white" stroke="#2563eb" stroke-width="2"/>
+    <line x1="1020" y1="2126" x2="1020" y2="2140" stroke="#2563eb" stroke-width="2"/>
+    <text x="1036" y="2135" font-family="Segoe UI" font-size="11" fill="#374151">Client</text>
+
+    <circle cx="1120" cy="2118" r="8" fill="white" stroke="#ea580c" stroke-width="2"/>
+    <line x1="1120" y1="2126" x2="1120" y2="2140" stroke="#ea580c" stroke-width="2"/>
+    <text x="1136" y="2135" font-family="Segoe UI" font-size="11" fill="#374151">Admin Lavage</text>
+
+    <circle cx="1280" cy="2118" r="8" fill="white" stroke="#7c3aed" stroke-width="2"/>
+    <line x1="1280" y1="2126" x2="1280" y2="2140" stroke="#7c3aed" stroke-width="2"/>
+    <text x="1296" y="2135" font-family="Segoe UI" font-size="11" fill="#374151">Super Admin</text>
+  </svg>
+</div>
+
+<script>
+  function downloadSVG() {
+    const svg = document.getElementById('diagram');
+    const blob = new Blob([svg.outerHTML], { type: 'image/svg+xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'washapp_use_case_diagram.svg';
+    a.click();
+  }
+
+  function downloadPNG() {
+    const svg = document.getElementById('diagram');
+    const canvas = document.createElement('canvas');
+    canvas.width = 1500;
+    canvas.height = 2200;
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    const svgBlob = new Blob([svg.outerHTML], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+    img.onload = () => {
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, 1500, 2200);
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      const a = document.createElement('a');
+      a.download = 'washapp_use_case_diagram.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    };
+    img.src = url;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+skinparam actor {
+    BackgroundColor White
+    BorderColor #2C3E50
+}
+skinparam usecase {
+    BackgroundColor #ECF0F1
+    BorderColor #2980B9
+    ArrowColor #2C3E50
+}
+
+actor "Client" as c
+actor "Admin Lavage" as a
+actor "Super Admin" as sa
+
+package "Système WashApp - Vue Détaillée" {
+    
+    usecase "S'authentifier" as auth
+    
+    package "Espace Client" {
+        usecase "Gérer son profil" as uc_profil
+        usecase "Gérer ses véhicules" as uc_vehicules
+        usecase "Rechercher une station" as uc_recherche
+        usecase "Réserver un créneau" as uc_reserver
+        usecase "Gérer ses commandes" as uc_commandes
+        usecase "Suivre ses points de fidélité" as uc_fidelite
+    }
+    
+    package "Espace Admin Lavage" {
+        usecase "Configurer services et tarifs" as uc_config
+        usecase "Gérer les réservations" as uc_gest_resa
+        usecase "Gérer la file d'attente (Walk-in)" as uc_file
+        usecase "Suivre les revenus (Finances)" as uc_finances
+    }
+    
+    package "Espace Super Admin" {
+        usecase "Valider / Suspendre une station" as uc_suspendre
+        usecase "Gérer les plans d'abonnement" as uc_abos
+        usecase "Gérer les comptes utilisateurs" as uc_users
+        usecase "Consulter les KPIs globaux" as uc_kpis
+    }
+}
+
+c --> auth
+c --> uc_profil
+c --> uc_vehicules
+c --> uc_recherche
+c --> uc_reserver
+c --> uc_commandes
+c --> uc_fidelite
+
+a --> auth
+a --> uc_config
+a --> uc_gest_resa
+a --> uc_file
+a --> uc_finances
+
+sa --> auth
+sa --> uc_suspendre
+sa --> uc_abos
+sa --> uc_users
+sa --> uc_kpis
+
+@enduml

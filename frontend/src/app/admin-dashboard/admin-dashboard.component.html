@@ -1,0 +1,583 @@
+<div class="min-h-screen bg-slate-900 text-slate-100 font-sans pb-12">
+  
+  <!-- Navigation Header -->
+  <nav class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-20">
+        <div class="flex items-center gap-8">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden shadow-lg shadow-indigo-500/20">
+              <img src="logo.png" alt="WashApp Logo" class="w-full h-full object-cover">
+            </div>
+            <span class="text-xl font-black text-white tracking-tight">Admin<span class="text-indigo-500">Wash</span></span>
+          </div>
+
+          <!-- Tab Links -->
+          <div class="hidden md:flex space-x-1">
+            <button (click)="setTab('overview')" [class.text-indigo-400]="activeTab==='overview'" [class.bg-slate-700]="activeTab==='overview'" class="px-4 py-2 rounded-lg text-sm font-bold transition-all hover:bg-slate-700 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+              Dashboard
+            </button>
+            <button (click)="setTab('queue')" [class.text-indigo-400]="activeTab==='queue'" [class.bg-slate-700]="activeTab==='queue'" class="px-4 py-2 rounded-lg text-sm font-bold transition-all hover:bg-slate-700 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              File d'attente
+            </button>
+            <button (click)="setTab('sessions')" [class.text-indigo-400]="activeTab==='sessions'" [class.bg-slate-700]="activeTab==='sessions'" class="px-4 py-2 rounded-lg text-sm font-bold transition-all hover:bg-slate-700 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+              Historique
+            </button>
+            <button (click)="setTab('finance')" [class.text-indigo-400]="activeTab==='finance'" [class.bg-slate-700]="activeTab==='finance'" class="px-4 py-2 rounded-lg text-sm font-bold transition-all hover:bg-slate-700 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              Finance
+            </button>
+            <button (click)="setTab('bookings')" [class.text-indigo-400]="activeTab==='bookings'" [class.bg-slate-700]="activeTab==='bookings'" class="px-4 py-2 rounded-lg text-sm font-bold transition-all hover:bg-slate-700 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              Réservations
+            </button>
+            <button (click)="setTab('shifts')" [class.text-indigo-400]="activeTab==='shifts'" [class.bg-slate-700]="activeTab==='shifts'" class="px-4 py-2 rounded-lg text-sm font-bold transition-all hover:bg-slate-700 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+              Effectif
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <!-- Multi Car Wash Selector -->
+          <div *ngIf="myCarWashes.length > 1" class="relative group">
+            <button class="bg-slate-700 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 border border-slate-600 hover:bg-slate-600 transition-all">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+              {{ selectedCarWash?.name }}
+              <svg class="w-3 h-3 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+            </button>
+            <div class="absolute right-0 top-full mt-2 w-56 bg-slate-800 border border-slate-700 rounded-xl shadow-2xl overflow-hidden hidden group-hover:block animate-fade-in">
+              <button *ngFor="let cw of myCarWashes" (click)="selectCarWash(cw)" class="w-full px-4 py-3 text-left text-sm font-medium hover:bg-slate-700 transition-colors border-b border-slate-700 last:border-0 flex items-center justify-between">
+                {{ cw.name }}
+                <svg *ngIf="selectedCarWash?.id === cw.id" class="w-4 h-4 text-indigo-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+              </button>
+            </div>
+          </div>
+
+          <button (click)="logout()" class="p-2.5 text-slate-400 hover:text-rose-400 transition-colors rounded-xl hover:bg-rose-500/10">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Global Flash Message -->
+  <div *ngIf="msg" [class.bg-emerald-500]="!msgError" [class.bg-rose-500]="msgError" class="fixed top-24 right-8 z-[60] px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-slide-in">
+    <span class="text-sm font-bold text-white">{{ msg }}</span>
+    <button (click)="msg=''" class="text-white/50 hover:text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Loading Overlay -->
+    <div *ngIf="loadingCW" class="flex flex-col items-center justify-center py-32 space-y-4">
+      <div class="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+      <p class="text-slate-400 font-medium animate-pulse">Initialisation du tableau de bord...</p>
+    </div>
+
+    <div *ngIf="!loadingCW && selectedCarWash">
+      
+      <!-- TAB: Overview -->
+      <div *ngIf="activeTab==='overview'" class="space-y-8 animate-fade-in">
+        <div class="flex justify-between items-end">
+          <div>
+            <h2 class="text-3xl font-black text-white">Performance</h2>
+            <p class="text-slate-400 mt-1">Analyse en temps réel pour {{ selectedCarWash.name }}</p>
+          </div>
+          <div class="bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 flex items-center gap-3 text-sm font-bold text-slate-300">
+            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
+            LIVE
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-slate-800 p-6 rounded-3xl border border-slate-700 shadow-lg relative overflow-hidden group hover:border-indigo-500/50 transition-all">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-all"></div>
+            <p class="text-slate-400 text-xs font-black uppercase tracking-widest mb-2">CA Journée</p>
+            <div class="flex items-end gap-2">
+              <span class="text-4xl font-black text-white">{{ kpis.revenueToday }}</span>
+              <span class="text-sm font-bold text-slate-500 mb-1">TND</span>
+            </div>
+            <div class="mt-4 flex items-center gap-2 text-xs font-bold text-emerald-400">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+              +8% vs Moy.
+            </div>
+          </div>
+
+          <div class="bg-slate-800 p-6 rounded-3xl border border-slate-700 shadow-lg relative overflow-hidden group hover:border-emerald-500/50 transition-all">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl"></div>
+            <p class="text-slate-400 text-xs font-black uppercase tracking-widest mb-2">Véhicules</p>
+            <div class="text-4xl font-black text-white">{{ kpis.vehiclesProcessed }}</div>
+            <p class="mt-4 text-xs font-bold text-slate-500">Aujourd'hui</p>
+          </div>
+
+          <div class="bg-indigo-600 p-6 rounded-3xl shadow-xl shadow-indigo-900/40 relative overflow-hidden group hover:scale-[1.02] transition-all">
+            <div class="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+            <p class="text-indigo-100 text-xs font-black uppercase tracking-widest mb-2">En Attente</p>
+            <div class="text-5xl font-black text-white">{{ kpis.inProgress }}</div>
+            <p class="mt-4 text-xs font-bold text-indigo-100/80">Véhicules en file</p>
+          </div>
+
+          <div class="bg-slate-800 p-6 rounded-3xl border border-slate-700 shadow-lg group hover:border-orange-500/50 transition-all">
+            <p class="text-slate-400 text-xs font-black uppercase tracking-widest mb-2">Occupation</p>
+            <div class="flex items-center gap-4">
+              <span class="text-3xl font-black text-white">{{ kpis.occupancyRate | number:'1.0-0' }}%</span>
+              <div class="flex-1 h-3 bg-slate-700 rounded-full overflow-hidden">
+                <div [style.width.%]="kpis.occupancyRate" class="h-full bg-gradient-to-r from-orange-600 to-orange-400 rounded-full transition-all duration-1000"></div>
+              </div>
+            </div>
+            <p class="mt-4 text-xs font-bold text-slate-500">Capacité: {{ selectedCarWash.simultaneousCapacity }} | {{ totalCapacity }} en file</p>
+          </div>
+
+          <!-- New Station Info Card -->
+          <div class="bg-slate-800 p-6 rounded-3xl border border-slate-700 shadow-lg hover:border-indigo-500/50 transition-all col-span-full lg:col-span-1">
+            <p class="text-slate-400 text-xs font-black uppercase tracking-widest mb-4">Configuration Station</p>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-slate-500 font-bold">Horaires:</span>
+                <span class="text-white font-black">{{ selectedCarWash.openingTime }} - {{ selectedCarWash.closingTime }}</span>
+              </div>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-slate-500 font-bold">Coordonnées:</span>
+                <span class="text-indigo-400 font-bold text-xs">{{ selectedCarWash.latitude | number:'1.4-4' }}, {{ selectedCarWash.longitude | number:'1.4-4' }}</span>
+              </div>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-slate-500 font-bold">Abonnement:</span>
+                <span [class.text-emerald-400]="selectedCarWash.subscriptionStatus === 'ACTIVE'" [class.text-amber-400]="selectedCarWash.subscriptionStatus === 'ONHOLD'" class="font-black">{{ selectedCarWash.subscriptionStatus }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="lg:col-span-2 bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
+            <h3 class="text-xl font-bold text-white mb-8">Flux de Revenus Hebdomadaire</h3>
+            <div class="h-80 w-full">
+              <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" [type]="'line'"></canvas>
+            </div>
+          </div>
+          <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl flex flex-col justify-between">
+            <h3 class="text-xl font-bold text-white mb-8">Mix de Services</h3>
+            <div class="h-64 w-full flex items-center justify-center">
+              <canvas baseChart [data]="pieChartData" [options]="pieChartOptions" [type]="'doughnut'"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl">
+          <h3 class="text-xl font-bold text-white mb-8">Analyse du Trafic Horaire</h3>
+          <div class="h-64 w-full">
+            <canvas baseChart [data]="barChartData" [options]="barChartOptions" [type]="'bar'"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Queue -->
+      <div *ngIf="activeTab==='queue'" class="space-y-8 animate-fade-in">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div>
+            <h2 class="text-3xl font-black text-white">File d'attente</h2>
+            <p class="text-slate-400 mt-1">Gérer les véhicules en cours de lavage</p>
+          </div>
+          <div class="bg-slate-800 p-6 rounded-3xl border border-slate-700 shadow-xl w-full md:w-auto">
+            <div class="flex flex-wrap gap-4 items-end">
+              <div class="flex-1 min-w-[150px]">
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Service</label>
+                <select [(ngModel)]="newSession.washTypeId" class="w-full bg-slate-700 border-0 rounded-xl px-4 py-2.5 text-sm font-bold text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                  <option value="">Choisir un lavage...</option>
+                  <option *ngFor="let t of washTypes" [value]="t.id">{{ t.name }} - {{ t.price }} DT</option>
+                </select>
+              </div>
+              <div class="flex-1 min-w-[120px]">
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Matricule</label>
+                <input type="text" [(ngModel)]="newSession.licensePlate" placeholder="123 TN 4567" class="w-full bg-slate-700 border-0 rounded-xl px-4 py-2.5 text-sm font-bold text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+              </div>
+              <button (click)="createSession()" [disabled]="!newSession.washTypeId || isCreatingSession" class="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold py-2.5 px-6 rounded-xl shadow-lg transition-all flex items-center gap-2">
+                <span *ngIf="!isCreatingSession">Ajouter</span>
+                <span *ngIf="isCreatingSession" class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div *ngFor="let s of activeSessions" class="bg-slate-800 rounded-3xl border border-slate-700 overflow-hidden shadow-lg group hover:border-indigo-500/50 transition-all">
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-4">
+                <span [class]="statusBadge(s.status)" class="px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider">{{ s.status }}</span>
+                <span class="text-xl font-black text-white">{{ s.priceApplied }} <span class="text-xs text-slate-500">DT</span></span>
+              </div>
+              <h4 class="text-2xl font-black text-white mb-1">{{ s.licensePlate || 'SANS MATRICULE' }}</h4>
+              <p class="text-slate-400 text-sm font-medium mb-4">{{ s.washType?.name }}</p>
+              
+              <div class="flex items-center gap-3 text-xs text-slate-500 font-bold mb-6">
+                <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Arrivée: {{ s.arrivalTime | date:'HH:mm' }}
+              </div>
+
+              <button (click)="completeSession(s.id)" class="w-full bg-slate-700 hover:bg-emerald-600 text-white font-bold py-3 rounded-2xl transition-all flex items-center justify-center gap-2 group-hover:bg-indigo-600">
+                Terminer le lavage
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </button>
+            </div>
+          </div>
+          
+          <div *ngIf="activeSessions.length === 0" class="col-span-full py-20 flex flex-col items-center justify-center bg-slate-800/50 border-2 border-dashed border-slate-700 rounded-3xl">
+            <div class="w-20 h-20 bg-slate-800 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-10 h-10 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <p class="text-slate-500 font-bold">Aucun véhicule en cours</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Sessions -->
+      <div *ngIf="activeTab==='sessions'" class="space-y-8 animate-fade-in">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div>
+            <h2 class="text-3xl font-black text-white">Historique</h2>
+            <p class="text-slate-400 mt-1">Consulter les sessions passées</p>
+          </div>
+          <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 flex flex-wrap gap-4 items-end shadow-xl">
+            <div>
+              <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">Mode de vue</label>
+              <div class="flex bg-slate-700 p-1 rounded-xl">
+                <button (click)="sessionFilters.mode='day'; loadSessions()" [class.bg-slate-600]="sessionFilters.mode==='day'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Jour</button>
+                <button (click)="sessionFilters.mode='range'; loadSessions()" [class.bg-slate-600]="sessionFilters.mode==='range'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Période</button>
+                <button (click)="sessionFilters.mode='hourRange'; loadSessions()" [class.bg-slate-600]="sessionFilters.mode==='hourRange'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Plage horaire</button>
+              </div>
+            </div>
+            
+            <div *ngIf="sessionFilters.mode==='day' || sessionFilters.mode==='hourRange'">
+              <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">Date</label>
+              <input type="date" [(ngModel)]="sessionFilters.date" (change)="loadSessions()" class="bg-slate-700 border-0 rounded-xl px-4 py-2 text-xs font-bold text-white outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <div *ngIf="sessionFilters.mode==='range'" class="flex gap-2">
+              <div>
+                <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">De</label>
+                <input type="date" [(ngModel)]="sessionFilters.dateFrom" (change)="loadSessions()" class="bg-slate-700 border-0 rounded-xl px-4 py-2 text-xs font-bold text-white outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div>
+                <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">À</label>
+                <input type="date" [(ngModel)]="sessionFilters.dateTo" (change)="loadSessions()" class="bg-slate-700 border-0 rounded-xl px-4 py-2 text-xs font-bold text-white outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+            </div>
+
+            <div *ngIf="sessionFilters.mode==='hourRange'" class="flex gap-2">
+              <div>
+                <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">De</label>
+                <select [(ngModel)]="sessionFilters.hourFrom" (change)="loadSessions()" class="bg-slate-700 border-0 rounded-xl px-4 py-2 text-xs font-bold text-white outline-none">
+                  <option *ngFor="let h of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]" [value]="h">{{ h }}h</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">À</label>
+                <select [(ngModel)]="sessionFilters.hourTo" (change)="loadSessions()" class="bg-slate-700 border-0 rounded-xl px-4 py-2 text-xs font-bold text-white outline-none">
+                  <option *ngFor="let h of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]" [value]="h">{{ h }}h</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-slate-800 p-6 rounded-3xl border border-slate-700 text-center">
+            <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">Total Sessions</p>
+            <p class="text-3xl font-black text-white">{{ sessionStats.total }}</p>
+          </div>
+          <div class="bg-slate-800 p-6 rounded-3xl border border-slate-700 text-center">
+            <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">Complétées</p>
+            <p class="text-3xl font-black text-emerald-500">{{ sessionStats.completed }}</p>
+          </div>
+          <div class="bg-slate-800 p-6 rounded-3xl border border-slate-700 text-center border-indigo-500/30">
+            <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-1">CA Période</p>
+            <p class="text-3xl font-black text-indigo-400">{{ sessionStats.revenue }} <span class="text-xs">DT</span></p>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 rounded-3xl border border-slate-700 overflow-hidden shadow-2xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-700/50 border-b border-slate-700">
+                  <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">ID</th>
+                  <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Véhicule</th>
+                  <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Service</th>
+                  <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Arrivée</th>
+                  <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Départ</th>
+                  <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">Prix</th>
+                  <th class="px-6 py-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-center">Statut</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-700/50">
+                <tr *ngFor="let s of sessionHistory" class="hover:bg-slate-700/30 transition-colors group">
+                  <td class="px-6 py-4 text-xs font-bold text-slate-500">#{{ s.id }}</td>
+                  <td class="px-6 py-4">
+                    <div class="font-black text-white">{{ s.licensePlate || 'N/A' }}</div>
+                    <div class="text-[10px] font-medium text-slate-500">{{ s.guestName || 'Client anonyme' }}</div>
+                  </td>
+                  <td class="px-6 py-4 text-xs font-bold text-slate-300">{{ s.washType }}</td>
+                  <td class="px-6 py-4 text-xs font-medium text-slate-400">{{ s.arrivalTime | date:'dd/MM HH:mm' }}</td>
+                  <td class="px-6 py-4 text-xs font-medium text-slate-400">{{ s.departureTime ? (s.departureTime | date:'HH:mm') : '--:--' }}</td>
+                  <td class="px-6 py-4 font-black text-white">{{ s.price }} <span class="text-[10px] text-slate-500">DT</span></td>
+                  <td class="px-6 py-4 text-center">
+                    <span [class]="statusBadge(s.status)" class="px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider shadow-sm">{{ s.status }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div *ngIf="sessionHistory.length === 0" class="py-20 text-center text-slate-500 font-bold">Aucune session trouvée pour ces critères</div>
+        </div>
+      </div>
+
+      <!-- TAB: Finance -->
+      <div *ngIf="activeTab==='finance'" class="space-y-8 animate-fade-in">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div>
+            <h2 class="text-3xl font-black text-white">Finance</h2>
+            <p class="text-slate-400 mt-1">Suivi des revenus et des dépenses</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <button (click)="showExpenseForm=true" class="bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 px-6 rounded-2xl shadow-lg transition-all flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+              Ajouter une dépense
+            </button>
+            <div class="bg-slate-800 p-4 rounded-2xl border border-slate-700 flex gap-4 items-end shadow-xl">
+              <div>
+                <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">Période</label>
+                <div class="flex bg-slate-700 p-1 rounded-xl">
+                  <button (click)="financeMode='day'; loadFinance()" [class.bg-slate-600]="financeMode==='day'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Quotidien</button>
+                  <button (click)="financeMode='month'; loadFinance()" [class.bg-slate-600]="financeMode==='month'" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all">Mensuel</button>
+                </div>
+              </div>
+              
+              <div *ngIf="financeMode==='day'">
+                <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">Date</label>
+                <input type="date" [(ngModel)]="financeDate" (change)="loadFinance()" class="bg-slate-700 border-0 rounded-xl px-4 py-2 text-xs font-bold text-white outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+
+              <div *ngIf="financeMode==='month'" class="flex gap-2">
+                <div>
+                  <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">Mois</label>
+                  <select [(ngModel)]="financeMonth" (change)="loadFinance()" class="bg-slate-700 border-0 rounded-xl px-4 py-2 text-xs font-bold text-white outline-none">
+                    <option *ngFor="let m of months; let i=index" [value]="i+1">{{ m }}</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-black text-slate-500 uppercase mb-2">Année</label>
+                  <input type="number" [(ngModel)]="financeYear" (change)="loadFinance()" class="bg-slate-700 border-0 rounded-xl px-4 py-2 text-xs font-bold text-white outline-none w-24">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="financeData" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl relative overflow-hidden group">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl transition-all group-hover:bg-emerald-500/20"></div>
+            <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-2">Revenu Brut</p>
+            <div class="flex items-end gap-2">
+              <span class="text-4xl font-black text-white">{{ financeData.totalRevenue }}</span>
+              <span class="text-sm font-bold text-slate-500 mb-1">DT</span>
+            </div>
+          </div>
+          
+          <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl relative overflow-hidden group">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-rose-500/10 rounded-full blur-2xl transition-all group-hover:bg-rose-500/20"></div>
+            <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-2">Dépenses</p>
+            <div class="flex items-end gap-2">
+              <span class="text-4xl font-black text-white">{{ financeData.totalExpenses }}</span>
+              <span class="text-sm font-bold text-slate-500 mb-1">DT</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-xl relative overflow-hidden group">
+            <div class="absolute -right-4 -top-4 w-24 h-24 bg-amber-500/10 rounded-full blur-2xl transition-all group-hover:bg-amber-500/20"></div>
+            <p class="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-2">Com. WashApp (10%)</p>
+            <div class="flex items-end gap-2">
+              <span class="text-4xl font-black text-white">{{ financeData.commission }}</span>
+              <span class="text-sm font-bold text-slate-500 mb-1">DT</span>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-indigo-600 to-violet-700 p-8 rounded-3xl shadow-2xl relative overflow-hidden group hover:scale-[1.02] transition-all">
+            <div class="absolute -right-6 -top-6 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+            <p class="text-indigo-100 text-[10px] font-black uppercase tracking-widest mb-2">Bénéfice Net</p>
+            <div class="flex items-end gap-2">
+              <span class="text-4xl font-black text-white">{{ financeData.netProfit }}</span>
+              <span class="text-sm font-bold text-indigo-100 mb-1">DT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Expense Modal -->
+        <div *ngIf="showExpenseForm" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+          <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-zoom-in">
+            <div class="bg-slate-700/50 px-8 py-6 flex justify-between items-center border-b border-slate-700">
+              <h3 class="text-xl font-black text-white">Nouvelle dépense</h3>
+              <button (click)="showExpenseForm=false" class="text-slate-400 hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div class="p-8 space-y-6">
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase mb-2 tracking-widest">Catégorie</label>
+                <select [(ngModel)]="newExpense.category" class="w-full bg-slate-900 border-0 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none focus:ring-2 focus:ring-rose-500">
+                  <option *ngFor="let cat of expenseCategories" [value]="cat">{{ cat }}</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-black text-slate-500 uppercase mb-2 tracking-widest">Montant (DT)</label>
+                  <input type="number" [(ngModel)]="newExpense.amount" class="w-full bg-slate-900 border-0 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-black text-slate-500 uppercase mb-2 tracking-widest">Date</label>
+                  <input type="date" [(ngModel)]="newExpense.date" class="w-full bg-slate-900 border-0 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase mb-2 tracking-widest">Description</label>
+                <textarea [(ngModel)]="newExpense.description" rows="3" placeholder="Achat de shampoing, réparation pompe..." class="w-full bg-slate-900 border-0 rounded-xl px-4 py-3 text-sm font-medium text-white outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+              </div>
+              <button (click)="submitExpense()" [disabled]="!newExpense.amount || newExpense.amount <= 0" class="w-full bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white font-black py-4 rounded-2xl shadow-xl shadow-rose-900/40 transition-all flex items-center justify-center gap-2">
+                Enregistrer la dépense
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Bookings -->
+      <div *ngIf="activeTab==='bookings'" class="space-y-8 animate-fade-in">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div>
+            <h2 class="text-3xl font-black text-white">Réservations</h2>
+            <p class="text-slate-400 mt-1">Planning des rendez-vous à venir</p>
+          </div>
+          <div class="bg-slate-800 p-1 rounded-xl border border-slate-700 flex gap-1 shadow-xl">
+            <button (click)="bookingFilter='all'" [class.bg-slate-700]="bookingFilter==='all'" class="px-4 py-2 rounded-lg text-xs font-bold transition-all">Tous</button>
+            <button (click)="bookingFilter='PENDING'" [class.bg-slate-700]="bookingFilter==='PENDING'" class="px-4 py-2 rounded-lg text-xs font-bold transition-all">En attente</button>
+            <button (click)="bookingFilter='CONFIRMED'" [class.bg-slate-700]="bookingFilter==='CONFIRMED'" class="px-4 py-2 rounded-lg text-xs font-bold transition-all">Confirmés</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div *ngFor="let b of filteredBookings" class="bg-slate-800 rounded-3xl border border-slate-700 overflow-hidden shadow-lg hover:border-indigo-500/50 transition-all">
+            <div class="p-6 flex items-start gap-6">
+              <div class="flex-shrink-0 w-16 h-16 bg-slate-700 rounded-2xl flex flex-col items-center justify-center text-center">
+                <span class="text-[10px] font-black text-indigo-400 uppercase leading-none mb-1">{{ b.bookingDate | date:'MMM' }}</span>
+                <span class="text-xl font-black text-white leading-none">{{ b.bookingDate | date:'dd' }}</span>
+              </div>
+              <div class="flex-1">
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <h4 class="text-lg font-black text-white mb-0.5">{{ b.userFullName || b.username }}</h4>
+                    <p class="text-xs font-bold text-slate-500">{{ b.washTypeName }}</p>
+                  </div>
+                  <span [class]="bookingBadge(b.status)" class="px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider">{{ b.status }}</span>
+                </div>
+                <div class="flex flex-wrap gap-4 text-xs font-bold text-slate-400 mb-6">
+                  <div class="flex items-center gap-1.5"><svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> {{ b.startTime }} - {{ b.endTime }}</div>
+                  <div class="flex items-center gap-1.5"><svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg> {{ b.phone || 'Pas de tél.' }}</div>
+                  <div *ngIf="b.price" class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span class="text-emerald-400">{{ b.price | number:'1.2-2' }} TND</span></div>
+                </div>
+                
+                <div *ngIf="b.status === 'PENDING'" class="flex gap-2">
+                  <button (click)="updateBooking(b.id, 'CONFIRMED')" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all">Confirmer</button>
+                  <button (click)="updateBooking(b.id, 'CANCELLED')" class="flex-1 bg-slate-700 hover:bg-rose-600 text-white py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all">Annuler</button>
+                </div>
+                <div *ngIf="b.status === 'CONFIRMED'" class="flex gap-2">
+                  <button (click)="updateBooking(b.id, 'COMPLETED')" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all">Marquer Terminé</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div *ngIf="filteredBookings.length === 0" class="col-span-full py-20 text-center bg-slate-800/50 border-2 border-dashed border-slate-700 rounded-3xl text-slate-500 font-bold">
+            Aucune réservation {{ bookingFilter !== 'all' ? 'dans cette catégorie' : '' }}
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Shifts -->
+      <div *ngIf="activeTab==='shifts'" class="space-y-8 animate-fade-in">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div>
+            <h2 class="text-3xl font-black text-white">Effectif & Créneaux</h2>
+            <p class="text-slate-400 mt-1">Définir les capacités opérationnelles</p>
+          </div>
+          <button (click)="showShiftForm=true" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-8 rounded-2xl shadow-xl shadow-indigo-900/40 transition-all flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            Nouveau Créneau
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div *ngFor="let sh of shifts" class="bg-slate-800 rounded-3xl border border-slate-700 p-8 shadow-lg relative group hover:border-indigo-500/50 transition-all">
+            <button (click)="deleteShift(sh.id)" class="absolute top-4 right-4 text-slate-600 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-all"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+            <h4 class="text-xl font-black text-white mb-2">{{ sh.name }}</h4>
+            <div class="flex items-center gap-2 text-indigo-400 font-black text-sm mb-6">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              {{ sh.startTime }} - {{ sh.endTime }}
+            </div>
+            <div class="flex items-end justify-between">
+              <div>
+                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Capacité / Effectif</p>
+                <div class="flex items-center gap-1.5">
+                  <div *ngFor="let i of [].constructor(sh.capacity)" class="w-2 h-6 bg-indigo-500 rounded-full"></div>
+                  <span class="ml-2 text-2xl font-black text-white">{{ sh.capacity }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div *ngIf="shifts.length === 0" class="col-span-full py-20 text-center bg-slate-800/50 border-2 border-dashed border-slate-700 rounded-3xl text-slate-500 font-bold">
+            Aucun créneau défini pour cette station
+          </div>
+        </div>
+
+        <!-- Add Shift Modal -->
+        <div *ngIf="showShiftForm" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+          <div class="bg-slate-800 border border-slate-700 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-zoom-in">
+            <div class="bg-slate-700/50 px-8 py-6 flex justify-between items-center border-b border-slate-700">
+              <h3 class="text-xl font-black text-white">Nouveau Créneau</h3>
+              <button (click)="showShiftForm=false" class="text-slate-400 hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div class="p-8 space-y-6">
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase mb-2 tracking-widest">Nom du créneau</label>
+                <input type="text" [(ngModel)]="newShift.name" placeholder="Matin, Après-midi, Nuit..." class="w-full bg-slate-900 border-0 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-black text-slate-500 uppercase mb-2 tracking-widest">Début</label>
+                  <input type="time" [(ngModel)]="newShift.startTime" class="w-full bg-slate-900 border-0 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-black text-slate-500 uppercase mb-2 tracking-widest">Fin</label>
+                  <input type="time" [(ngModel)]="newShift.endTime" class="w-full bg-slate-900 border-0 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-black text-slate-500 uppercase mb-2 tracking-widest">Effectif (Nombre de lavages simultanés)</label>
+                <input type="number" [(ngModel)]="newShift.capacity" class="w-full bg-slate-900 border-0 rounded-xl px-4 py-3 text-sm font-bold text-white outline-none focus:ring-2 focus:ring-indigo-500">
+                <p class="text-[10px] text-slate-500 mt-2 italic font-medium">Ceci définit le nombre maximum de rendez-vous réservables en parallèle.</p>
+              </div>
+              <button (click)="addShift()" [disabled]="!newShift.name || !newShift.capacity" class="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-black py-4 rounded-2xl shadow-xl shadow-indigo-900/40 transition-all">
+                Ajouter le créneau
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <app-admin-onboarding (completed)="loadCarWashes()"></app-admin-onboarding>
+</div>

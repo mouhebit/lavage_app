@@ -1,0 +1,165 @@
+<div class="min-h-screen bg-slate-950 text-slate-100 py-16 px-4 sm:px-6 lg:px-8 font-sans relative overflow-hidden">
+  <!-- Background Glows -->
+  <div class="absolute inset-0 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/10 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/2 -right-40 w-96 h-96 bg-violet-600/10 rounded-full blur-[120px]"></div>
+  </div>
+
+  <div class="max-w-xl mx-auto relative z-10">
+    <!-- Back Button -->
+    <div class="mb-8">
+      <a routerLink="/home" class="inline-flex items-center gap-2 text-xs font-black text-slate-400 hover:text-white uppercase tracking-widest transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+        </svg>
+        Retour à l'accueil
+      </a>
+    </div>
+
+    <!-- Tracking Card -->
+    <div class="bg-slate-900/50 backdrop-blur-xl border border-slate-800 p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+      <!-- Glow effect on top-right -->
+      <div class="absolute -right-20 -top-20 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="text-center">
+        <!-- Title and Session Details -->
+        <span class="px-3 py-1 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[9px] font-black uppercase tracking-wider rounded-xl">Suivi temps réel</span>
+        <h1 class="text-3xl font-black text-white mt-3 mb-1 tracking-tight">Suivi de Lavage</h1>
+        <p class="text-indigo-400 font-bold mb-2">Session #{{ sessionId }}</p>
+        
+        <!-- Car Wash Information -->
+        <div class="bg-slate-950/40 border border-slate-800/60 p-4 rounded-2xl mb-8 text-left space-y-1">
+          <p class="text-xs text-slate-400 font-bold"><span class="text-slate-500">Station :</span> {{ carWashName || 'Chargement...' }}</p>
+          <p class="text-xs text-slate-400 font-bold"><span class="text-slate-500">Prestation :</span> {{ washTypeName }}</p>
+          <p class="text-xs text-slate-400 font-bold"><span class="text-slate-500">Véhicule :</span> {{ licensePlate }}</p>
+        </div>
+
+        <!-- Completed State View -->
+        <div *ngIf="currentStatus === 'COMPLETED'" class="space-y-6 py-6">
+          <div class="w-24 h-24 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto border-2 border-emerald-500/20 shadow-[0_0_25px_rgba(16,185,129,0.1)]">
+            <svg class="w-12 h-12 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-2xl font-black text-white">Véhicule récupéré !</h2>
+            <p class="text-slate-400 text-sm mt-2 font-medium">Merci d'avoir utilisé WashApp. À bientôt pour votre prochain lavage !</p>
+          </div>
+          <div class="pt-4">
+            <a routerLink="/home" class="inline-block bg-indigo-600 hover:bg-indigo-500 text-white font-black px-8 py-3.5 rounded-2xl shadow-xl shadow-indigo-950 transition transform active:scale-95 text-sm">
+              Retourner à l'accueil
+            </a>
+          </div>
+        </div>
+
+        <!-- Active State View -->
+        <div *ngIf="currentStatus !== 'COMPLETED'">
+          <!-- Dynamic Icon Area -->
+          <div class="relative w-28 h-28 mx-auto mb-8">
+            <div class="absolute inset-0 bg-indigo-500/20 rounded-full animate-ping opacity-25" *ngIf="currentStatus !== 'READY'"></div>
+            <div class="absolute inset-0 bg-emerald-500/20 rounded-full animate-ping opacity-25" *ngIf="currentStatus === 'READY'"></div>
+            <div class="relative w-full h-full bg-slate-950 border-4 rounded-full flex items-center justify-center" 
+                 [ngClass]="currentStatus === 'READY' ? 'border-emerald-500 text-emerald-400' : 'border-indigo-500 text-indigo-400'">
+              
+              <!-- WAITING / IN_PROGRESS / DRYING Icon -->
+              <svg *ngIf="currentStatus === 'WAITING' || currentStatus === 'IN_PROGRESS'" class="w-12 h-12 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+              <!-- DRYING Icon -->
+              <svg *ngIf="currentStatus === 'DRYING'" class="w-12 h-12 animate-spin-slow text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <!-- READY Icon -->
+              <svg *ngIf="currentStatus === 'READY'" class="w-12 h-12 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mb-10">
+            <div class="flex justify-between text-xs font-black text-slate-500 uppercase tracking-widest mb-3">
+               <span>Progression</span>
+               <span [ngClass]="currentStatus === 'READY' ? 'text-emerald-400' : 'text-indigo-400'">{{ progress }}%</span>
+            </div>
+            <div class="w-full bg-slate-950 rounded-full h-3 p-1 shadow-inner">
+               <div class="h-1 rounded-full transition-all duration-1000" 
+                    [ngClass]="currentStatus === 'READY' ? 'bg-gradient-to-r from-emerald-500 to-teal-500 shadow-[0_0_15px_rgba(16,185,129,0.5)]' : 'bg-gradient-to-r from-indigo-500 to-violet-600 shadow-[0_0_15px_rgba(99,102,241,0.5)]'"
+                    [style.width.%]="progress"></div>
+            </div>
+          </div>
+
+          <!-- Status Timeline (4 steps) -->
+          <div class="space-y-4">
+            <!-- Step 1: WAITING -->
+            <div class="flex items-center gap-4 text-left p-4 rounded-2xl border bg-slate-950/20 transition-all duration-500" 
+                 [ngClass]="currentStatus === 'WAITING' ? 'border-indigo-500 bg-indigo-500/5 shadow-lg' : 'border-slate-800/60 opacity-40'">
+              <div class="w-8 h-8 rounded-xl border flex items-center justify-center font-bold text-sm"
+                   [ngClass]="currentStatus === 'WAITING' ? 'border-indigo-400 text-indigo-400' : 'border-slate-700 text-slate-500'">1</div>
+              <div>
+                 <p class="font-black text-sm text-white">File d'attente</p>
+                 <p class="text-[10px] uppercase text-slate-500 font-bold tracking-tighter">Bientôt votre tour</p>
+              </div>
+            </div>
+
+            <!-- Step 2: IN_PROGRESS -->
+            <div class="flex items-center gap-4 text-left p-4 rounded-2xl border bg-slate-950/20 transition-all duration-500" 
+                 [ngClass]="currentStatus === 'IN_PROGRESS' ? 'border-indigo-500 bg-indigo-500/5 shadow-lg' : 'border-slate-800/60 opacity-40'">
+              <div class="w-8 h-8 rounded-xl border flex items-center justify-center font-bold text-sm"
+                   [ngClass]="currentStatus === 'IN_PROGRESS' ? 'border-indigo-400 text-indigo-400' : 'border-slate-700 text-slate-500'">2</div>
+              <div>
+                 <p class="font-black text-sm text-white">Lavage en cours</p>
+                 <p class="text-[10px] uppercase text-slate-500 font-bold tracking-tighter">Nettoyage actif haute pression</p>
+              </div>
+            </div>
+
+            <!-- Step 3: DRYING -->
+            <div class="flex items-center gap-4 text-left p-4 rounded-2xl border bg-slate-950/20 transition-all duration-500" 
+                 [ngClass]="currentStatus === 'DRYING' ? 'border-indigo-500 bg-indigo-500/5 shadow-lg' : 'border-slate-800/60 opacity-40'">
+              <div class="w-8 h-8 rounded-xl border flex items-center justify-center font-bold text-sm"
+                   [ngClass]="currentStatus === 'DRYING' ? 'border-indigo-400 text-indigo-400' : 'border-slate-700 text-slate-500'">3</div>
+              <div>
+                 <p class="font-black text-sm text-white">Finition & Séchage</p>
+                 <p class="text-[10px] uppercase text-slate-500 font-bold tracking-tighter">Séchage et soin intérieur/extérieur</p>
+              </div>
+            </div>
+
+            <!-- Step 4: READY -->
+            <div class="flex items-center gap-4 text-left p-4 rounded-2xl border bg-slate-950/20 transition-all duration-500" 
+                 [ngClass]="currentStatus === 'READY' ? 'border-emerald-500 bg-emerald-500/5 shadow-lg' : 'border-slate-800/60 opacity-40'">
+              <div class="w-8 h-8 rounded-xl border flex items-center justify-center font-bold text-sm"
+                   [ngClass]="currentStatus === 'READY' ? 'border-emerald-400 text-emerald-400' : 'border-slate-700 text-slate-500'">✓</div>
+              <div>
+                 <p class="font-black text-sm text-white" [class.text-emerald-400]="currentStatus === 'READY'">Prêt pour retrait</p>
+                 <p class="text-[10px] uppercase font-bold tracking-tighter" [ngClass]="currentStatus === 'READY' ? 'text-emerald-500' : 'text-slate-500'">Votre véhicule brille !</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pickup Confirmation Action -->
+          <div class="mt-8 pt-6 border-t border-slate-800/60" *ngIf="currentStatus === 'READY'">
+            <button (click)="confirmPickup()" 
+                    class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-4 rounded-2xl transition shadow-lg shadow-emerald-950 transform active:scale-95 flex items-center justify-center gap-2">
+              <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Confirmer la récupération de mon véhicule
+            </button>
+          </div>
+
+          <!-- ETA & Realtime Update footer -->
+          <div class="mt-8 pt-6 border-t border-slate-800/60 flex flex-col items-center justify-center gap-2" *ngIf="currentStatus !== 'READY'">
+             <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Temps estimé restant</p>
+             <p class="text-3xl font-black text-white tracking-widest">{{ estimatedTime }}</p>
+             <span class="flex items-center gap-2 text-[10px] text-indigo-400 font-bold mt-2 bg-indigo-950/40 px-3 py-1 rounded-full border border-indigo-900/40">
+               <span class="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-ping"></span>
+               Mise à jour en temps réel activée
+             </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

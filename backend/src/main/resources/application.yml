@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lavagedb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: jihednaili754@gmail.com
+    password: ggjs gohn srln zdll
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+app:
+  jwtSecret: lavagesystemSecretKeyWithAtLeast256BitsForHS256Algorithm2026Security
+  jwtExpirationMs: 86400000 # 24 heures

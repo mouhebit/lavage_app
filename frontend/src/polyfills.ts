@@ -1,0 +1,7 @@
+(window as any).global = window;
+(window as any).process = { 
+  env: { DEBUG: undefined }, 
+  version: '', 
+  nextTick: (cb: any) => setTimeout(cb, 0) 
+};
+import 'zone.js';

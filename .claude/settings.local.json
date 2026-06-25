@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat:*)",
+      "Bash(./mvnw spring-boot:run:*)",
+      "Bash(./apache-maven-3.9.6/bin/mvn spring-boot:run:*)",
+      "Bash(npm start)",
+      "Bash(taskkill //F //IM java.exe)",
+      "Bash(taskkill:*)",
+      "Bash(PGPASSWORD=postgres psql:*)",
+      "Bash(mvn spring-boot:run:*)",
+      "Bash(timeout:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(curl:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

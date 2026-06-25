@@ -1,0 +1,70 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 backdrop-blur-sm p-4 overflow-y-auto">
+  <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg my-8 overflow-hidden">
+    <!-- Modal Header -->
+    <div class="px-8 py-6 bg-gradient-to-r from-blue-600 to-indigo-700 text-white flex justify-between items-center">
+      <div>
+        <h3 class="text-xl font-bold">{{ vehicle ? 'Modifier le véhicule' : 'Ajouter un véhicule' }}</h3>
+        <p class="text-blue-100 text-sm opacity-80">{{ vehicle ? 'Mettez à jour les informations' : 'Complétez les détails du véhicule' }}</p>
+      </div>
+      <button (click)="close.emit()" class="p-2 hover:bg-white/10 rounded-full transition-colors">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Modal body -->
+    <form (ngSubmit)="f.form.valid && onSubmit()" #f="ngForm" novalidate class="p-8 space-y-5 text-left">
+      <div class="space-y-2">
+        <label class="block text-sm font-semibold text-gray-700">Immatriculation</label>
+        <input type="text" name="licensePlate" [(ngModel)]="form.licensePlate" required
+               class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono tracking-widest text-center text-lg uppercase text-gray-900"
+               placeholder="ABC-123-DE">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-700">Marque</label>
+          <input type="text" name="brand" [(ngModel)]="form.brand" required
+                 class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                 placeholder="Ex: Peugeot">
+        </div>
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-700">Modèle</label>
+          <input type="text" name="model" [(ngModel)]="form.model" required
+                 class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                 placeholder="Ex: 208">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-700">Couleur</label>
+          <input type="text" name="color" [(ngModel)]="form.color"
+                 class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900"
+                 placeholder="Ex: Gris">
+        </div>
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-700">Année (1990-2026)</label>
+          <input type="number" name="year" [(ngModel)]="form.year" min="1990" max="2026"
+                 class="w-full px-4 py-3 bg-white border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-900">
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="p-4 bg-red-50 text-red-600 rounded-xl text-sm font-medium flex items-center">
+        <i class="fas fa-exclamation-circle mr-2"></i> {{ errorMessage }}
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-6">
+        <button type="button" (click)="close.emit()"
+                class="flex-1 px-6 py-3 bg-gray-100 text-gray-700 font-bold rounded-xl hover:bg-gray-200 transition-colors">
+          Annuler
+        </button>
+        <button type="submit" [disabled]="loading"
+                class="flex-1 px-6 py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200 disabled:opacity-50">
+          <i *ngIf="loading" class="fas fa-spinner fa-spin mr-2"></i>
+          {{ vehicle ? 'Enregistrer' : 'Ajouter' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

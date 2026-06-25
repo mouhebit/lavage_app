@@ -1,0 +1,102 @@
+<div class="min-h-screen bg-slate-950 text-slate-100 font-sans relative overflow-hidden pb-20">
+  
+  <!-- Background Blurs -->
+  <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/2 -right-24 w-80 h-80 bg-violet-600/20 rounded-full blur-[100px]"></div>
+  </div>
+
+  <app-user-navbar></app-user-navbar>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
+    
+    <!-- En-tête -->
+    <div>
+      <h1 class="text-4xl font-black text-white tracking-tight">Espace Fidélité</h1>
+      <p class="text-slate-400 font-medium mt-2">Cumulez des points, débloquez des badges et gagnez des lavages !</p>
+    </div>
+
+    <!-- Feedback Global -->
+    <div *ngIf="feedbackMsg" class="p-4 rounded-xl text-center font-bold text-sm" 
+         [ngClass]="{'bg-emerald-100 text-emerald-800': feedbackType === 'success', 'bg-red-100 text-red-800': feedbackType === 'error'}">
+      {{ feedbackMsg }}
+    </div>
+
+    <!-- Section 1 : Points & Progression -->
+    <div class="bg-gradient-to-r from-indigo-600 to-blue-500 rounded-3xl shadow-xl overflow-hidden p-8 text-white relative">
+      <svg class="absolute -right-20 -bottom-20 opacity-10 w-96 h-96" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between">
+        <div>
+          <h2 class="text-xl font-medium text-indigo-100 mb-1">Votre Solde</h2>
+          <div class="text-6xl font-black">{{ points }} <span class="text-2xl text-indigo-200">PTS</span></div>
+        </div>
+        <div class="w-full md:w-1/2 mt-8 md:mt-0">
+          <p class="text-sm font-medium mb-2 flex justify-between">
+            <span>Progression Badge Collectionneur</span>
+            <span>250 / 500 PTS</span>
+          </p>
+          <div class="w-full bg-indigo-900/30 rounded-full h-4 overflow-hidden shadow-inner">
+            <div class="bg-white h-4 rounded-full transition-all duration-1000 ease-out" style="width: 50%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grille Layout : Badges & Parrainage -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Section Badges (2 colonnes lg) -->
+      <div class="lg:col-span-2 bg-slate-900/50 backdrop-blur-md rounded-[2.5rem] border border-slate-800 p-8 shadow-xl">
+        <h2 class="text-xl font-black text-white mb-8 flex items-center gap-3">
+          <div class="w-10 h-10 bg-yellow-400/10 rounded-xl flex items-center justify-center text-yellow-400">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+          </div>
+          Vos Badges
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div *ngFor="let badge of allBadges" 
+               class="p-6 rounded-3xl border transition-all duration-300 group text-center"
+               [ngClass]="hasBadge(badge.id) ? 'border-indigo-500/30 bg-indigo-500/5 hover:shadow-indigo-500/10' : 'border-slate-800 bg-slate-900/30 grayscale opacity-40'">
+               <div class="w-16 h-16 mx-auto bg-slate-800 rounded-2xl flex items-center justify-center shadow-lg mb-4 group-hover:scale-110 transition-transform">
+                 <svg class="w-8 h-8" [ngClass]="hasBadge(badge.id) ? 'text-yellow-400' : 'text-slate-600'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+               </div>
+               <h3 class="font-black text-white text-sm mb-1">{{ badge.name }}</h3>
+               <p class="text-[10px] font-bold text-slate-500 leading-tight">{{ badge.description }}</p>
+               <div *ngIf="!hasBadge(badge.id)" class="mt-4 text-[9px] font-black text-slate-600 uppercase tracking-widest flex items-center justify-center gap-1.5">
+                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                 {{ badge.requiredPoints }} pts
+               </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Parrainage (1 colonne) -->
+      <div class="bg-indigo-900 rounded-3xl shadow-lg p-8 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 w-24 h-24 bg-indigo-800 rounded-full blur-xl opacity-50"></div>
+        
+        <div>
+          <h2 class="text-xl font-bold flex items-center gap-2 mb-2">
+            <svg class="w-6 h-6 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            Parrainage
+          </h2>
+          <p class="text-indigo-200 text-sm mb-6">Invitez vos amis et gagnez 50 points chacun !</p>
+          
+          <div class="bg-indigo-950/50 p-4 rounded-xl border border-indigo-800 backdrop-blur-sm mb-6">
+            <span class="text-xs text-indigo-300 uppercase font-bold tracking-wider">Votre Code Unique</span>
+            <div class="text-2xl font-black tracking-widest text-white mt-1">{{ referralCode }}</div>
+            <button (click)="copyCode()" class="mt-3 w-full bg-white text-indigo-900 font-bold py-2 rounded-lg text-sm hover:bg-slate-100 transition">Copier le code</button>
+          </div>
+
+          <div class="border-t border-indigo-800 pt-6">
+            <span class="text-xs font-bold text-indigo-300 uppercase mb-2 block">J'ai un code</span>
+            <div class="flex gap-2">
+              <input type="text" [(ngModel)]="inputCode" placeholder="Code parrain" class="w-full bg-indigo-950/50 border border-indigo-800 text-white placeholder-indigo-400 px-3 py-2 rounded-lg text-sm focus:outline-none focus:border-indigo-400">
+              <button (click)="applyCode()" class="bg-indigo-500 hover:bg-indigo-400 font-bold px-4 rounded-lg text-sm transition">GO</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

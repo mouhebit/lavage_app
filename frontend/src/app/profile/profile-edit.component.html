@@ -1,0 +1,74 @@
+<form (ngSubmit)="f.form.valid && onSubmit()" #f="ngForm" novalidate class="space-y-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Full Name -->
+    <div class="space-y-2">
+      <label for="fullName" class="block text-sm font-semibold text-gray-700">Nom Complet</label>
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <i class="fas fa-user text-gray-400"></i>
+        </div>
+        <input type="text" 
+               id="fullName" 
+               name="fullName" 
+               [(ngModel)]="form.fullName" 
+               required 
+               #fullName="ngModel"
+               class="block w-full pl-10 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+               placeholder="Jean Dupont">
+      </div>
+      <div *ngIf="fullName.errors && f.submitted" class="text-xs text-red-500 font-medium mt-1">
+        Le nom complet est obligatoire.
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="space-y-2">
+      <label for="phone" class="block text-sm font-semibold text-gray-700">Téléphone</label>
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <i class="fas fa-phone text-gray-400"></i>
+        </div>
+        <input type="text" 
+               id="phone" 
+               name="phone" 
+               [(ngModel)]="form.phone" 
+               class="block w-full pl-10 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+               placeholder="06 12 34 56 78">
+      </div>
+    </div>
+
+    <!-- Avatar URL -->
+    <div class="md:col-span-2 space-y-2">
+      <label for="avatarUrl" class="block text-sm font-semibold text-gray-700">Lien de l'Avatar (URL)</label>
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <i class="fas fa-link text-gray-400"></i>
+        </div>
+        <input type="text" 
+               id="avatarUrl" 
+               name="avatarUrl" 
+               [(ngModel)]="form.avatarUrl" 
+               class="block w-full pl-10 pr-3 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+               placeholder="https://example.com/photo.jpg">
+      </div>
+      <p class="text-xs text-gray-500">Utilisez l'URL d'une image en ligne (Gravatar, Cloudinary, etc.).</p>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between pt-4">
+    <div *ngIf="isSuccessful" class="flex items-center text-green-600 font-semibold bg-green-50 px-4 py-2 rounded-lg animate-fadeIn">
+      <i class="fas fa-check-circle mr-2"></i> Profil mis à jour !
+    </div>
+    <div *ngIf="errorMessage" class="flex items-center text-red-600 font-semibold bg-red-50 px-4 py-2 rounded-lg animate-fadeIn">
+      <i class="fas fa-exclamation-triangle mr-2"></i> {{ errorMessage }}
+    </div>
+    <div *ngIf="!isSuccessful && !errorMessage"></div>
+    
+    <button type="submit" 
+            [disabled]="loading"
+            class="inline-flex items-center px-6 py-3 border border-transparent text-base font-semibold rounded-xl text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-md transition-all duration-200 disabled:opacity-50">
+      <i *ngIf="loading" class="fas fa-spinner fa-spin mr-2"></i>
+      Enregistrer les modifications
+    </button>
+  </div>
+</form>
